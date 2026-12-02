@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EDUSEX: proyecto educativo sobre salud sexual, prevención y bienestar juvenil del CECyTEM Villa Victoria.">
+
+    <title>EDUSEX | Inicio</title>
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        /* ===== PORTADA ===== */
+        .portada-edusex {
+            position: relative;
+            min-height: min(760px, 100svh);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 70px 20px;
+            text-align: center;
+            color: white;
+            background-image:
+                linear-gradient(
+                    120deg,
+                    rgba(30, 15, 45, 0.78),
+                    rgba(120, 35, 95, 0.50)
+                ),
+                url("fondo.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #402342;
+        }
+
+        .portada-capa {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(35, 15, 45, 0.15),
+                rgba(70, 20, 65, 0.20)
+            );
+            pointer-events: none;
+        }
+
+        .portada-contenido {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .logo-edusex-circulo {
+            width: 125px;
+            height: 125px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: white;
+            border: 3px solid rgba(255,255,255,.8);
+            box-shadow: 0 5px 22px rgba(0,0,0,.25);
+        }
+
+        .logo-edusex-circulo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
+
+        .portada-etiqueta {
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .titulo-portada {
+            margin-bottom: 10px;
+            font-size: clamp(48px, 8vw, 82px);
+            line-height: 1.1;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-shadow: 0 4px 18px rgba(0,0,0,.3);
+        }
+
+        .eslogan-portada {
+            margin-bottom: 20px;
+            font-size: clamp(19px, 3vw, 27px);
+            color: #ffd9f0;
+        }
+
+        .descripcion-portada {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: clamp(16px, 2vw, 19px);
+            line-height: 1.8;
+        }
+
+        .btn-portada {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 13px 25px;
+            border-radius: 9px;
+            background: #f5a6d5;
+            color: #35152f;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform .2s, background .2s;
+        }
+
+        .btn-portada:hover {
+            background: #ffd0eb;
+            transform: translateY(-3px);
+        }
+
+        /* ===== BARRA DE NAVEGACIÓN ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px 20px;
+            background: #fff;
+            box-shadow: 0 4px 14px rgba(63,25,77,.15);
+        }
+
+        .navbar .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            flex-shrink: 0;
+            color: #3F194D;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .navbar .logo img {
+            display: block;
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .navbar .marca-sex {
+            color: #C91C7A;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .navbar .nav-links a {
+            display: inline-block;
+            padding: 9px 10px;
+            border-radius: 8px;
+            color: #3F194D;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background .2s, color .2s;
+        }
+
+        .navbar .nav-links a:hover {
+            background: #F0DFF5;
+            color: #68097E;
+        }
+
+        /* ===== PIE DE PÁGINA ===== */
+        .footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            background: #3F194D;
+            color: #FFFFFF;
+        }
+
+        .footer-logo {
+            display: block;
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 10px;
+            padding: 5px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: #FFFFFF;
+        }
+
+        .footer p {
+            max-width: 750px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ===== AJUSTES PARA CELULARES ===== */
+        @media (max-width: 700px) {
+            .navbar {
+                justify-content: center;
+                padding: 10px;
+            }
+
+            .navbar .logo {
+                justify-content: center;
+            }
+
+            .navbar .nav-links {
+                width: 100%;
+                gap: 3px;
+            }
+
+            .navbar .nav-links a {
+                padding: 7px 8px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .portada-edusex {
+                min-height: 620px;
+                padding: 55px 20px;
+            }
+
+            .logo-edusex-circulo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .portada-etiqueta {
+                font-size: 11px;
+                letter-spacing: 2px;
+            }
+
+            .titulo-portada {
+                letter-spacing: 2px;
+            }
+
+            .navbar .logo img {
+                width: 42px;
+                height: 42px;
+            }
+
+            .footer {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== PORTADA PRINCIPAL ===== -->
+    <section class="portada-edusex">
+        <div class="portada-capa"></div>
+
+        <div class="portada-contenido">
+            <div class="logo-edusex-circulo">
+                <img src="logo.jpeg" alt="Logotipo del proyecto EDUSEX">
+            </div>
+
+            <p class="portada-etiqueta">
+                CECyTEM · VILLA VICTORIA
+            </p>
+
+            <h1 class="titulo-portada">EDUSEX</h1>
+
+            <h2 class="eslogan-portada">
+                Educación · Prevención · Bienestar
+            </h2>
+
+            <p class="descripcion-portada">
+                Un espacio educativo para informarte, resolver tus dudas
+                y tomar decisiones responsables sobre la salud sexual
+                y reproductiva.
+            </p>
+
+            <a href="acceso.html" class="btn btn-portada">
+                Explorar EDUSEX ↓
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== NAVEGACIÓN ===== -->
+    <nav class="navbar" aria-label="Navegación principal">
+        <a href="index.html" class="logo" aria-label="EDUSEX, inicio">
+            <img src="logo.jpeg" alt="Logotipo de EDUSEX">
+            <span>EDU<span class="marca-sex">SEX</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="acceso.html">Ingresar</a>
+            <a href="programadores.html">Programadores</a>
+            <a href="material.html">Material</a>
+            <a href="campanas.html">Campañas</a>
+            <a href="centros.html">Centros de consulta</a>
+            <a href="sep.html">Información oficial SEP</a>
+            <a href="chatbot.html">ChatBot</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- La presentación general y el menú de secciones
+             se consultan ahora desde user-panel.html. -->
+    </main>
+
+    <!-- ===== PIE DE PÁGINA ===== -->
+    <footer class="footer">
+
+        <img
+            src="logo.jpeg"
+            alt="Logotipo de EDUSEX"
+            class="footer-logo"
+        >
+
+        <p><strong>EDUSEX</strong> | Proyecto educativo del CECyTEM</p>
+
+        <p>Informar, orientar y promover decisiones responsables.</p>
+
+        <p>
+            Este sitio es educativo y no sustituye la orientación
+            de un profesional de la salud.
+        </p>
+
+    </footer>
+
+</body>
+</html>

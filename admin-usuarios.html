@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar usuarios | EDUSEX</title>
+
+    <style>
+        :root {
+            --berenjena: #3F194D;
+            --morado: #68097E;
+            --magenta: #C91C7A;
+            --coral: #E8675C;
+            --ambar: #FFCA06;
+            --fondo: #FFF7FC;
+            --blanco: #FFFFFF;
+            --texto: #34213B;
+            --secundario: #6B5870;
+            --borde: #EAD9ED;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: var(--fondo);
+            color: var(--texto);
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background: var(--berenjena);
+            color: white;
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 30px;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .marca img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .marca span span {
+            color: #F08AC4;
+        }
+
+        .menu-titulo {
+            color: #CDB8D3;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 10px 10px 12px;
+        }
+
+        .menu a {
+            display: block;
+            color: #F4EAF6;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 5px;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.activo {
+            background: var(--morado);
+            color: white;
+        }
+
+        .menu a.activo {
+            border-left: 4px solid var(--ambar);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+        }
+
+        .sidebar-footer button {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #A98BB1;
+            border-radius: 9px;
+            color: white;
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .sidebar-footer button:hover {
+            background: var(--magenta);
+            border-color: var(--magenta);
+        }
+
+        .contenido {
+            margin-left: 250px;
+            padding: 28px 35px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar p {
+            color: var(--secundario);
+            font-size: 14px;
+        }
+
+        .admin-info {
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 30px;
+            padding: 10px 17px;
+            font-size: 13px;
+        }
+
+        .admin-info strong {
+            color: var(--morado);
+        }
+
+        .bienvenida {
+            background: linear-gradient(120deg, var(--berenjena), var(--morado));
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px #3F194D18;
+        }
+
+        .bienvenida h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .bienvenida p {
+            color: #F1E5F4;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .estadistica {
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            padding: 22px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            max-width: 280px;
+        }
+
+        .estadistica-icono {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            background: #F7E8F6;
+            border-radius: 13px;
+            font-size: 25px;
+        }
+
+        .estadistica small {
+            color: var(--secundario);
+            font-size: 12px;
+        }
+
+        .estadistica h2 {
+            color: var(--morado);
+            font-size: 27px;
+            margin-top: 4px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 15px #3F194D08;
+        }
+
+        .panel-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .panel-cabecera h2 {
+            color: var(--berenjena);
+            font-size: 20px;
+        }
+
+        .busqueda {
+            width: 100%;
+            max-width: 340px;
+            padding: 12px 15px;
+            border: 1px solid var(--borde);
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .busqueda:focus {
+            border-color: var(--morado);
+            box-shadow: 0 0 0 3px #68097E12;
+        }
+
+        .estado {
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            background: #F8F0FA;
+            color: var(--secundario);
+            font-size: 13px;
+        }
+
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th {
+            text-align: left;
+            background: #F8F0FA;
+            color: var(--berenjena);
+            padding: 14px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid #F0E7F2;
+            font-size: 13px;
+            color: var(--texto);
+        }
+
+        tbody tr:hover {
+            background: #FFFAFE;
+        }
+
+        .rol {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .rol-admin {
+            background: #FCE7F2;
+            color: #A51662;
+        }
+
+        .rol-user {
+            background: #EEE5F8;
+            color: #5D2780;
+        }
+
+        .rol-otro {
+            background: #F1EEF2;
+            color: #625767;
+        }
+
+        .sin-resultados {
+            text-align: center;
+            color: var(--secundario);
+            padding: 30px;
+        }
+
+        .nota {
+            margin-top: 20px;
+            padding: 15px;
+            border-left: 4px solid var(--coral);
+            background: #FFF4F1;
+            border-radius: 7px;
+            color: var(--secundario);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 25px;
+            color: var(--morado);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .volver:hover {
+            color: var(--magenta);
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .contenido {
+                margin-left: 210px;
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .sidebar-footer {
+                margin-top: 20px;
+            }
+
+            .contenido {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .bienvenida {
+                padding: 23px;
+            }
+
+            .bienvenida h1 {
+                font-size: 23px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="marca">
+            <img src="logo.jpeg" alt="Logo EDUSEX">
+            <span>EDU<span>SEX</span></span>
+        </div>
+
+        <p class="menu-titulo">Menú principal</p>
+
+        <nav class="menu">
+            <a href="admin.html">📊 Dashboard</a>
+            <a href="admin-articulos.html">📚 Artículos</a>
+            <a href="admin-categorias.html">📁 Categorías</a>
+            <a href="admin-directorio.html">🏥 Directorio</a>
+            <a href="admin-usuarios.html" class="activo">👥 Usuarios</a>
+            <a href="admin-contactos.html">✉️ Contactos</a>
+            <a href="admin-sep.html">📄 Documentos SEP</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutButton">↩ Cerrar sesión</button>
+        </div>
+
+    </aside>
+
+    <main class="contenido">
+
+        <header class="topbar">
+            <div>
+                <p>Panel de administración / Usuarios</p>
+            </div>
+
+            <div class="admin-info">
+                Administrador: <strong id="adminName">Cargando...</strong>
+            </div>
+        </header>
+
+        <section class="bienvenida">
+            <h1>👥 Administración de usuarios</h1>
+            <p>
+                Consulta los usuarios registrados en EDUSEX,
+                revisa su información y conoce el tipo de cuenta asignado.
+            </p>
+        </section>
+
+        <section class="estadistica">
+            <div class="estadistica-icono">👤</div>
+            <div>
+                <small>Usuarios registrados</small>
+                <h2 id="totalUsuarios">--</h2>
+            </div>
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-cabecera">
+                <h2>Directorio de usuarios</h2>
+
+                <input
+                    type="search"
+                    id="searchUser"
+                    class="busqueda"
+                    placeholder="Buscar por nombre, correo o rol..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div id="statusMessage" class="estado" role="status">
+                Cargando usuarios...
+            </div>
+
+            <div class="tabla-contenedor">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Correo electrónico</th>
+                            <th>Tipo de cuenta</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userList">
+                        <tr>
+                            <td colspan="3" class="sin-resultados">
+                                Cargando información...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div class="nota">
+                <strong>Información:</strong>
+                Este apartado permite consultar los perfiles registrados.
+                La creación, eliminación o modificación de cuentas requiere
+                operaciones protegidas para mantener la seguridad de EDUSEX.
+            </div>
+
+        </section>
+
+        <a href="admin.html" class="volver">
+            ← Volver al panel principal
+        </a>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin-usuarios.js"></script>
+
+</body>
+</html>

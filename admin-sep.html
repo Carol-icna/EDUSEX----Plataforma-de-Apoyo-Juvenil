@@ -1,0 +1,1554 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información oficial SEP | EduSex</title>
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        :root {
+            --berenjena: #3F194D;
+            --purpura: #68097E;
+            --magenta: #C91C7A;
+            --coral: #E8675C;
+            --ambar: #FFCA06;
+            --fondo: #FFF7FC;
+            --blanco: #FFFFFF;
+            --texto: #34213B;
+            --secundario: #6B5870;
+            --borde: #EAD9ED;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* MENÚ LATERAL */
+
+        .sidebar {
+            width: 255px;
+            background: var(--berenjena);
+            color: white;
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            margin-bottom: 35px;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: contain;
+            background: white;
+            padding: 3px;
+            border: 2px solid var(--ambar);
+        }
+
+        .brand h2 {
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .brand small {
+            display: block;
+            color: #E5CDEB;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .menu-title {
+            color: #D8BBDD;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 12px;
+            margin-bottom: 12px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #F4EAF5;
+            padding: 13px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: var(--purpura);
+            color: white;
+        }
+
+        .menu a.active {
+            border-left: 4px solid var(--ambar);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .sidebar-footer button {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #9B7BA5;
+            background: transparent;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .sidebar-footer button:hover {
+            background: var(--magenta);
+            border-color: var(--magenta);
+        }
+
+        .sidebar-footer button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .topbar h1 {
+            color: var(--berenjena);
+            font-size: 27px;
+        }
+
+        .topbar p {
+            color: var(--secundario);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border: 1px solid var(--borde);
+            padding: 10px 15px;
+            border-radius: 12px;
+        }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            background: #F5E5F6;
+            color: var(--purpura);
+            border-radius: 50%;
+            font-size: 19px;
+        }
+
+        .admin-profile strong {
+            font-size: 13px;
+        }
+
+        .admin-profile small {
+            display: block;
+            color: var(--secundario);
+            margin-top: 4px;
+        }
+
+        /* BIENVENIDA */
+
+        .welcome {
+            background: linear-gradient(
+                115deg,
+                var(--berenjena),
+                var(--purpura),
+                var(--magenta)
+            );
+            padding: 27px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 22px;
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            color: #F7EAF8;
+            line-height: 1.6;
+            max-width: 700px;
+            font-size: 14px;
+        }
+
+        /* TARJETAS */
+
+        .panel-card {
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 23px;
+        }
+
+        .panel-card h2 {
+            color: var(--berenjena);
+            font-size: 19px;
+            margin-bottom: 9px;
+        }
+
+        .panel-description {
+            color: var(--secundario);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* FORMULARIO */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--berenjena);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--borde);
+            border-radius: 9px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: var(--texto);
+            background: #FFFCFF;
+            outline: none;
+            transition: .2s;
+        }
+
+        .form-group textarea {
+            min-height: 115px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--purpura);
+            box-shadow: 0 0 0 3px #68097E18;
+        }
+
+        .field-help {
+            color: var(--secundario);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            border: none;
+            padding: 11px 19px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--purpura);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--magenta);
+        }
+
+        .btn-secondary {
+            background: #F1E8F3;
+            color: var(--berenjena);
+        }
+
+        .btn-secondary:hover {
+            background: #E7D5EC;
+        }
+
+        .btn-open {
+            background: var(--purpura);
+            color: white;
+        }
+
+        .btn-edit {
+            background: #F0E5F5;
+            color: var(--berenjena);
+        }
+
+        .btn-delete {
+            background: #FCE9E5;
+            color: #A43B32;
+        }
+
+        .btn-open:hover {
+            background: var(--magenta);
+        }
+
+        .btn-edit:hover {
+            background: #E4D1EC;
+        }
+
+        .btn-delete:hover {
+            background: #F7D6D0;
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* MENSAJES */
+
+        .mensaje {
+            display: none;
+            padding: 12px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-top: 18px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .mensaje.exito {
+            display: block;
+            background: #E9F7EE;
+            color: #21663A;
+            border: 1px solid #B9E2C5;
+        }
+
+        .mensaje.error {
+            display: block;
+            background: #FCEBEC;
+            color: #A12B36;
+            border: 1px solid #F1C1C5;
+        }
+
+        /* LISTADO */
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .documents-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .documento {
+            border: 1px solid var(--borde);
+            border-radius: 13px;
+            padding: 19px;
+            background: #FFFCFF;
+            transition: .3s;
+            min-width: 0;
+        }
+
+        .documento:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px #3F194D12;
+        }
+
+        .documento .icono {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .documento h3 {
+            color: var(--berenjena);
+            font-size: 17px;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .documento p {
+            color: var(--secundario);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .documento .institucion {
+            font-weight: bold;
+            color: var(--magenta);
+        }
+
+        .tipo-material {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            background: #F3E8F6;
+            color: var(--purpura);
+            margin-bottom: 13px;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .acciones .btn {
+            padding: 9px 12px;
+            font-size: 12px;
+        }
+
+        /* VIDEOS */
+
+        .video-contenedor {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            margin: 12px 0;
+            border-radius: 9px;
+            overflow: hidden;
+            background: #21142A;
+        }
+
+        .video-contenedor iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ESTADO VACÍO */
+
+        .vacio {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 35px 15px;
+            color: var(--secundario);
+            background: #FFFCFF;
+            border: 1px dashed var(--borde);
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: var(--secundario);
+            font-size: 12px;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--ambar);
+            outline-offset: 3px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .documents-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar-footer {
+                margin-top: 15px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .menu {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .panel-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="logo.jpeg" alt="Logo oficial de EDUSEX" class="brand-logo">
+
+            <div>
+                <h2>EDUSEX</h2>
+                <small>Administración</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MENÚ PRINCIPAL</p>
+
+        <nav class="menu" aria-label="Menú administrativo">
+
+            <a href="admin.html">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="admin-articulos.html">
+                <span>▤</span> Artículos
+            </a>
+
+            <a href="admin-categorias.html">
+                <span>▧</span> Categorías
+            </a>
+
+            <a href="admin-directorio.html">
+                <span>♡</span> Directorio de ayuda
+            </a>
+
+            <a href="admin-usuarios.html">
+                <span>♙</span> Usuarios
+            </a>
+
+            <a href="admin-contactos.html">
+                <span>✉</span> Contactos
+            </a>
+
+            <a href="admin-sep.html" class="active" aria-current="page">
+                <span>📚</span> Información oficial de la SEP
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutButton" type="button">
+                ↪ Cerrar sesión
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Información oficial de la SEP</h1>
+                <p>Administra documentos y recursos educativos oficiales.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-icon">♙</div>
+
+                <div>
+                    <strong id="adminName">Cargando...</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="welcome">
+
+            <h2>Material educativo e información oficial 💜</h2>
+
+            <p>
+                Desde este espacio puedes agregar, organizar y actualizar
+                documentos, presentaciones y videos educativos relacionados
+                con la educación, la prevención del embarazo adolescente
+                y la salud sexual y reproductiva.
+            </p>
+
+        </section>
+
+        <section class="panel-card">
+
+            <h2 id="formTitle">➕ Agregar material educativo</h2>
+
+            <p class="panel-description">
+                Completa los datos para registrar un documento o video
+                en la biblioteca de información oficial de EDUSEX.
+            </p>
+
+            <form id="documentForm">
+
+                <input type="hidden" id="documentId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="resourceType">Tipo de material *</label>
+
+                        <select id="resourceType" required>
+                            <option value="document">📄 Documento o presentación</option>
+                            <option value="video">🎥 Video de YouTube</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="institution">Institución *</label>
+
+                        <input
+                            type="text"
+                            id="institution"
+                            required
+                            maxlength="200"
+                            placeholder="Ej. Secretaría de Educación Pública"
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="title">Título del material *</label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            required
+                            maxlength="200"
+                            placeholder="Ej. Embarazo adolescente en México"
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="description">Descripción</label>
+
+                        <textarea
+                            id="description"
+                            maxlength="1000"
+                            placeholder="Describe brevemente el contenido del material..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group full" id="fileField">
+
+                        <label for="materialFile">Seleccionar archivo</label>
+
+                        <input
+                            type="file"
+                            id="materialFile"
+                            accept=".pdf,.doc,.docx,.ppt,.pptx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                        >
+
+                        <small class="field-help">
+                            Formatos permitidos: PDF, DOC, DOCX, PPT y PPTX.
+                            Tamaño máximo: 20 MB.
+                        </small>
+
+                        <small class="field-help" id="currentFile"></small>
+
+                    </div>
+
+                    <div class="form-group full" id="youtubeField" hidden>
+
+                        <label for="youtubeUrl">Enlace del video de YouTube</label>
+
+                        <input
+                            type="url"
+                            id="youtubeUrl"
+                            placeholder="https://www.youtube.com/watch?v=..."
+                        >
+
+                        <small class="field-help">
+                            Pega el enlace del video que deseas mostrar.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="saveButton"
+                    >
+                        💾 Guardar material
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        id="cancelButton"
+                        hidden
+                    >
+                        Cancelar edición
+                    </button>
+
+                </div>
+
+                <p
+                    id="formMessage"
+                    class="mensaje"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </section>
+
+        <section class="panel-card">
+
+            <div class="list-header">
+                <h2>📚 Materiales registrados</h2>
+            </div>
+
+            <p class="panel-description">
+                Consulta los documentos y videos disponibles.
+                Desde cada tarjeta puedes abrir, editar o eliminar un material.
+            </p>
+
+            <div id="documentsContainer" class="documents-list">
+
+                <p class="vacio">Cargando materiales...</p>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 EduSex | Educación, información y orientación.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const supabaseClient = window.edusexSupabase;
+
+    const BUCKET = "official-documents";
+    const MAX_SIZE = 20 * 1024 * 1024;
+
+    const form = document.getElementById("documentForm");
+    const container = document.getElementById("documentsContainer");
+    const message = document.getElementById("formMessage");
+    const cancelButton = document.getElementById("cancelButton");
+    const saveButton = document.getElementById("saveButton");
+
+    const resourceType = document.getElementById("resourceType");
+    const fileField = document.getElementById("fileField");
+    const youtubeField = document.getElementById("youtubeField");
+    const materialFile = document.getElementById("materialFile");
+    const youtubeUrl = document.getElementById("youtubeUrl");
+    const currentFile = document.getElementById("currentFile");
+
+    let operacionEnCurso = false;
+
+    if (!supabaseClient) {
+        alert("No se pudo conectar con Supabase.");
+        window.location.replace("admin-login.html");
+        return;
+    }
+
+    // VERIFICAR SESIÓN
+
+    const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+        window.location.replace("admin-login.html");
+        return;
+    }
+
+    const usuario = sessionData.session.user;
+
+    // VERIFICAR ADMINISTRADOR
+
+    const { data: perfil, error: perfilError } =
+        await supabaseClient
+            .from("profiles")
+            .select("full_name, email, role")
+            .eq("id", usuario.id)
+            .maybeSingle();
+
+    if (perfilError) {
+        console.error("Error verificando administrador:", perfilError);
+        alert("No se pudo verificar tu perfil. Intenta nuevamente.");
+        return;
+    }
+
+    if (!perfil || perfil.role !== "admin") {
+        await supabaseClient.auth.signOut();
+        alert("No tienes permisos para acceder a esta sección.");
+        window.location.replace("admin-login.html");
+        return;
+    }
+
+    document.getElementById("adminName").textContent =
+        perfil.full_name || perfil.email || "Administrador";
+
+    // CAMBIAR TIPO DE MATERIAL
+
+    function actualizarFormulario() {
+
+        const esVideo = resourceType.value === "video";
+
+        fileField.hidden = esVideo;
+        youtubeField.hidden = !esVideo;
+
+        materialFile.required = false;
+        youtubeUrl.required = esVideo;
+    }
+
+    resourceType.addEventListener("change", actualizarFormulario);
+    actualizarFormulario();
+
+    // MENSAJES
+
+    function mostrarMensaje(texto, tipo = "") {
+        message.textContent = texto;
+        message.className = "mensaje " + tipo;
+    }
+
+    function mostrarError(error, operacion) {
+        console.error(operacion, error);
+
+        const detalle = error?.message || error?.details || "Error desconocido.";
+
+        mostrarMensaje(
+            "No se pudo completar la operación: " + detalle,
+            "error"
+        );
+    }
+
+    // VALIDAR Y EXTRAER ID DE YOUTUBE
+
+    function obtenerYoutubeId(valor) {
+
+        try {
+
+            const url = new URL(valor);
+
+            let id = "";
+
+            if (
+                url.hostname === "youtu.be" ||
+                url.hostname === "www.youtu.be"
+            ) {
+
+                id = url.pathname.split("/")[1] || "";
+
+            } else if (
+                url.hostname === "youtube.com" ||
+                url.hostname === "www.youtube.com" ||
+                url.hostname === "m.youtube.com" ||
+                url.hostname === "youtube-nocookie.com" ||
+                url.hostname === "www.youtube-nocookie.com"
+            ) {
+
+                if (url.pathname === "/watch") {
+                    id = url.searchParams.get("v") || "";
+                } else {
+
+                    const partes = url.pathname.split("/");
+
+                    const indice = partes.findIndex(
+                        parte => ["embed", "shorts", "live"].includes(parte)
+                    );
+
+                    if (indice !== -1) {
+                        id = partes[indice + 1] || "";
+                    }
+                }
+            }
+
+            return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+
+        } catch {
+            return null;
+        }
+    }
+
+    // VALIDAR ARCHIVOS
+
+    const tiposPermitidos = {
+        pdf: "application/pdf",
+        doc: "application/msword",
+        docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ppt: "application/vnd.ms-powerpoint",
+        pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    };
+
+    function validarArchivo(archivo) {
+
+        if (!archivo) return "Selecciona un archivo.";
+
+        if (archivo.size > MAX_SIZE) {
+            return "El archivo supera el límite de 20 MB.";
+        }
+
+        const extension = archivo.name.split(".").pop().toLowerCase();
+
+        if (!Object.prototype.hasOwnProperty.call(tiposPermitidos, extension)) {
+            return "Formato no permitido. Usa PDF, DOC, DOCX, PPT o PPTX.";
+        }
+
+        return null;
+    }
+
+    // CREAR NOMBRE SEGURO
+
+    function nombreSeguro(nombre) {
+
+        const extension = nombre.split(".").pop().toLowerCase();
+
+        const base = nombre
+            .replace(/\.[^/.]+$/, "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-zA-Z0-9_-]/g, "-")
+            .replace(/-+/g, "-")
+            .slice(0, 70);
+
+        return `${base || "material"}.${extension}`;
+    }
+
+    // SUBIR ARCHIVO
+
+    async function subirArchivo(archivo) {
+
+        const identificador = (
+            window.crypto && typeof window.crypto.randomUUID === "function"
+        )
+            ? window.crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+        const ruta = `${usuario.id}/${Date.now()}-${identificador}-${nombreSeguro(archivo.name)}`;
+
+        const extension = archivo.name.split(".").pop().toLowerCase();
+
+        const { data, error } = await supabaseClient
+            .storage
+            .from(BUCKET)
+            .upload(ruta, archivo, {
+                contentType: tiposPermitidos[extension],
+                upsert: false
+            });
+
+        if (error) throw error;
+
+        const { data: publicData } = supabaseClient
+            .storage
+            .from(BUCKET)
+            .getPublicUrl(data.path);
+
+        return {
+            path: data.path,
+            url: publicData.publicUrl
+        };
+    }
+
+    // ELIMINAR ARCHIVO DE STORAGE
+
+    async function eliminarArchivoStorage(ruta) {
+
+        if (!ruta) return;
+
+        const { error } = await supabaseClient
+            .storage
+            .from(BUCKET)
+            .remove([ruta]);
+
+        if (error) {
+            console.error("No se pudo eliminar el archivo anterior:", error);
+        }
+    }
+
+    // CARGAR MATERIALES
+
+    async function cargarDocumentos() {
+
+        container.innerHTML =
+            '<p class="vacio">Cargando materiales...</p>';
+
+        const { data, error } = await supabaseClient
+            .from("official_documents")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            mostrarError(error, "Error cargando materiales:");
+
+            container.innerHTML =
+                '<p class="vacio">No se pudieron cargar los materiales.</p>';
+
+            return;
+        }
+
+        container.replaceChildren();
+
+        if (!data || data.length === 0) {
+
+            const empty = document.createElement("p");
+            empty.className = "vacio";
+            empty.textContent = "Todavía no hay materiales registrados.";
+
+            container.appendChild(empty);
+            return;
+        }
+
+        data.forEach(documento => {
+
+            const esVideo = documento.resource_type === "video";
+
+            const card = document.createElement("article");
+            card.className = "documento";
+
+            const icon = document.createElement("div");
+            icon.className = "icono";
+            icon.textContent = esVideo ? "🎥" : "📘";
+
+            const badge = document.createElement("span");
+            badge.className = "tipo-material";
+            badge.textContent = esVideo ? "VIDEO" : "DOCUMENTO";
+
+            const title = document.createElement("h3");
+            title.textContent = documento.title;
+
+            const description = document.createElement("p");
+            description.textContent =
+                documento.description || "Sin descripción.";
+
+            const institution = document.createElement("p");
+            institution.className = "institucion";
+            institution.textContent = documento.institution;
+
+            const actions = document.createElement("div");
+            actions.className = "acciones";
+
+            if (esVideo) {
+
+                const videoId = obtenerYoutubeId(
+                    documento.youtube_url || documento.file_url || ""
+                );
+
+                if (videoId) {
+
+                    const video = document.createElement("div");
+                    video.className = "video-contenedor";
+
+                    const iframe = document.createElement("iframe");
+                    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+                    iframe.title = documento.title;
+                    iframe.loading = "lazy";
+                    iframe.allow =
+                        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+                    iframe.allowFullscreen = true;
+
+                    video.appendChild(iframe);
+                    card.appendChild(icon);
+                    card.appendChild(badge);
+                    card.appendChild(title);
+                    card.appendChild(description);
+                    card.appendChild(institution);
+                    card.appendChild(video);
+
+                } else {
+
+                    card.append(icon, badge, title, description, institution);
+
+                    const aviso = document.createElement("p");
+                    aviso.textContent = "El enlace del video no es válido.";
+                    card.appendChild(aviso);
+                }
+
+                const openVideo = document.createElement("a");
+                openVideo.className = "btn btn-open";
+                openVideo.textContent = "Ver en YouTube";
+                openVideo.href = documento.youtube_url || documento.file_url;
+                openVideo.target = "_blank";
+                openVideo.rel = "noopener noreferrer";
+
+                actions.appendChild(openVideo);
+
+            } else {
+
+                card.append(icon, badge, title, description, institution);
+
+                const openButton = document.createElement("a");
+                openButton.className = "btn btn-open";
+                openButton.textContent = "Abrir documento";
+                openButton.href = documento.file_url;
+                openButton.target = "_blank";
+                openButton.rel = "noopener noreferrer";
+
+                actions.appendChild(openButton);
+            }
+
+            const editButton = document.createElement("button");
+            editButton.className = "btn btn-edit";
+            editButton.textContent = "Editar";
+
+            editButton.addEventListener("click", () => {
+                editarDocumento(documento);
+            });
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "btn btn-delete";
+            deleteButton.textContent = "Eliminar";
+
+            deleteButton.addEventListener("click", () => {
+                eliminarDocumento(documento);
+            });
+
+            actions.append(editButton, deleteButton);
+            card.appendChild(actions);
+
+            container.appendChild(card);
+        });
+    }
+
+    // AGREGAR O ACTUALIZAR
+
+    form.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        if (operacionEnCurso) return;
+
+        mostrarMensaje("");
+
+        const id = document.getElementById("documentId").value;
+        const tipo = resourceType.value;
+
+        const title = document.getElementById("title").value.trim();
+        const institution = document.getElementById("institution").value.trim();
+        const description = document.getElementById("description").value.trim();
+
+        if (!title || !institution) {
+            mostrarMensaje("Completa el título y la institución.", "error");
+            return;
+        }
+
+        const datos = {
+            title,
+            institution,
+            description,
+            resource_type: tipo
+        };
+
+        const botonTexto = id ? "Actualizar material" : "Guardar material";
+
+        operacionEnCurso = true;
+        saveButton.disabled = true;
+        saveButton.textContent = "Guardando...";
+
+        let archivoNuevo = null;
+        let archivoAnterior = null;
+
+        try {
+
+            if (id) {
+
+                const { data: anterior, error: consultaError } =
+                    await supabaseClient
+                        .from("official_documents")
+                        .select("id, storage_path")
+                        .eq("id", id)
+                        .maybeSingle();
+
+                if (consultaError) throw consultaError;
+
+                if (!anterior) {
+                    throw new Error("No se encontró el material que deseas editar.");
+                }
+
+                archivoAnterior = anterior.storage_path;
+            }
+
+            if (tipo === "document") {
+
+                const archivo = materialFile.files[0];
+
+                if (archivo) {
+
+                    const errorArchivo = validarArchivo(archivo);
+
+                    if (errorArchivo) {
+                        throw new Error(errorArchivo);
+                    }
+
+                    archivoNuevo = await subirArchivo(archivo);
+
+                    datos.storage_path = archivoNuevo.path;
+                    datos.file_url = archivoNuevo.url;
+
+                } else if (!id) {
+
+                    throw new Error("Selecciona el documento que deseas subir.");
+
+                } else {
+
+                    const { data: actual, error: actualError } =
+                        await supabaseClient
+                            .from("official_documents")
+                            .select("file_url, storage_path")
+                            .eq("id", id)
+                            .maybeSingle();
+
+                    if (actualError) throw actualError;
+                    if (!actual) throw new Error("No se encontró el documento.");
+
+                    datos.file_url = actual.file_url;
+                    datos.storage_path = actual.storage_path;
+                }
+
+                datos.youtube_url = null;
+
+            } else {
+
+                const enlace = youtubeUrl.value.trim();
+                const videoId = obtenerYoutubeId(enlace);
+
+                if (!videoId) {
+                    throw new Error("Introduce un enlace válido de YouTube.");
+                }
+
+                datos.youtube_url = enlace;
+                datos.file_url = enlace;
+                datos.storage_path = null;
+            }
+
+            let resultado;
+
+            if (id) {
+
+                resultado = await supabaseClient
+                    .from("official_documents")
+                    .update(datos)
+                    .eq("id", id)
+                    .select("id")
+                    .maybeSingle();
+
+            } else {
+
+                resultado = await supabaseClient
+                    .from("official_documents")
+                    .insert([datos])
+                    .select("id")
+                    .single();
+            }
+
+            if (resultado.error) throw resultado.error;
+
+            if (!resultado.data) {
+                throw new Error(
+                    "No se confirmó el guardado. Revisa las políticas RLS de la tabla."
+                );
+            }
+
+            if (
+                archivoAnterior &&
+                archivoAnterior !== datos.storage_path
+            ) {
+                await eliminarArchivoStorage(archivoAnterior);
+            }
+
+            mostrarMensaje(
+                id
+                    ? "Material actualizado correctamente."
+                    : "Material agregado correctamente.",
+                "exito"
+            );
+
+            limpiarFormulario();
+            await cargarDocumentos();
+
+        } catch (error) {
+
+            if (archivoNuevo?.path) {
+                await eliminarArchivoStorage(archivoNuevo.path);
+            }
+
+            mostrarError(error, "Error guardando material:");
+
+        } finally {
+
+            operacionEnCurso = false;
+            saveButton.disabled = false;
+            saveButton.textContent = botonTexto;
+        }
+    });
+
+    // EDITAR
+
+    function editarDocumento(documento) {
+
+        document.getElementById("documentId").value = documento.id;
+        document.getElementById("title").value = documento.title || "";
+        document.getElementById("institution").value = documento.institution || "";
+        document.getElementById("description").value =
+            documento.description || "";
+
+        resourceType.value =
+            documento.resource_type === "video" ? "video" : "document";
+
+        actualizarFormulario();
+
+        materialFile.value = "";
+        youtubeUrl.value = "";
+        currentFile.textContent = "";
+
+        if (documento.resource_type === "video") {
+
+            youtubeUrl.value =
+                documento.youtube_url || documento.file_url || "";
+
+        } else {
+
+            currentFile.textContent =
+                "Archivo actual registrado. Si no seleccionas otro, se conservará.";
+        }
+
+        document.getElementById("formTitle").textContent =
+            "✏️ Editar material educativo";
+
+        saveButton.textContent = "Actualizar material";
+        cancelButton.hidden = false;
+
+        form.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    // LIMPIAR FORMULARIO
+
+    function limpiarFormulario() {
+
+        form.reset();
+
+        document.getElementById("documentId").value = "";
+
+        currentFile.textContent = "";
+
+        document.getElementById("formTitle").textContent =
+            "➕ Agregar material educativo";
+
+        saveButton.textContent = "💾 Guardar material";
+
+        cancelButton.hidden = true;
+
+        actualizarFormulario();
+
+        mostrarMensaje("");
+    }
+
+    cancelButton.addEventListener("click", limpiarFormulario);
+
+    // ELIMINAR
+
+    async function eliminarDocumento(documento) {
+
+        if (operacionEnCurso) return;
+
+        const confirmar = confirm(
+            `¿Seguro que deseas eliminar "${documento.title}"?`
+        );
+
+        if (!confirmar) return;
+
+        operacionEnCurso = true;
+
+        try {
+
+            const { data, error } = await supabaseClient
+                .from("official_documents")
+                .delete()
+                .eq("id", documento.id)
+                .select("id")
+                .maybeSingle();
+
+            if (error) throw error;
+
+            if (!data) {
+                throw new Error(
+                    "No se confirmó la eliminación. Revisa los permisos de la tabla."
+                );
+            }
+
+            if (documento.storage_path) {
+                await eliminarArchivoStorage(documento.storage_path);
+            }
+
+            alert("Material eliminado correctamente.");
+
+            await cargarDocumentos();
+
+        } catch (error) {
+
+            mostrarError(error, "Error eliminando material:");
+
+            alert(
+                "No se pudo eliminar el material. Revisa el mensaje del panel."
+            );
+
+        } finally {
+
+            operacionEnCurso = false;
+        }
+    }
+
+    // CERRAR SESIÓN
+
+    document.getElementById("logoutButton")
+        .addEventListener("click", async () => {
+
+            const confirmar = confirm("¿Deseas cerrar sesión?");
+
+            if (!confirmar) return;
+
+            const { error } = await supabaseClient.auth.signOut();
+
+            if (error) {
+                alert("No se pudo cerrar la sesión: " + error.message);
+                return;
+            }
+
+            window.location.replace("admin-login.html");
+        });
+
+    // INICIO
+
+    await cargarDocumentos();
+
+});
+</script>
+
+</body>
+</html>

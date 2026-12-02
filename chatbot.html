@@ -1,0 +1,1279 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3F194D">
+<meta name="description" content="Chatbot educativo EDUSEX sobre salud sexual, anticonceptivos, consentimiento y prevención.">
+
+<title>EDUSEX | Asistente</title>
+<link rel="stylesheet" href="estilos.css">
+
+<style>
+:root {
+    --berenjena:#3F194D;
+    --morado:#68097E;
+    --magenta:#C91C7A;
+    --coral:#E8675C;
+    --ambar:#FFCA06;
+    --fondo:#FFF7FC;
+    --blanco:#FFFFFF;
+    --texto:#34213B;
+    --secundario:#6B5870;
+    --borde:#EAD9ED;
+    --morado-suave:#F4E7F7;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    margin:0;
+    min-height:100vh;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--fondo);
+    color:var(--texto);
+    line-height:1.5;
+}
+
+/* NAVEGACIÓN */
+
+.navbar {
+    position:sticky;
+    top:0;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:9px 4%;
+    background:rgba(255,255,255,.97);
+    box-shadow:0 3px 15px rgba(63,25,77,.09);
+    backdrop-filter:blur(12px);
+}
+
+.marca {
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    flex-shrink:0;
+    color:var(--berenjena);
+    text-decoration:none;
+    font-size:21px;
+    font-weight:900;
+}
+
+.marca img {
+    width:40px;
+    height:40px;
+    object-fit:contain;
+    border-radius:50%;
+    background:white;
+}
+
+.marca-acento {
+    color:var(--magenta);
+}
+
+.nav-links {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:3px;
+}
+
+.nav-links a {
+    padding:8px 10px;
+    border-radius:9px;
+    color:var(--berenjena);
+    text-decoration:none;
+    font-size:12px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.activo {
+    background:#F3E5F6;
+    color:var(--morado);
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.layout {
+    width:min(1450px,96%);
+    margin:14px auto 20px;
+    display:grid;
+    grid-template-columns:285px minmax(0,1fr);
+    gap:16px;
+    align-items:stretch;
+}
+
+.panel {
+    min-width:0;
+    border:1px solid var(--borde);
+    border-radius:16px;
+    background:var(--blanco);
+    box-shadow:0 5px 20px rgba(63,25,77,.06);
+}
+
+.panel h2 {
+    margin:0;
+    color:var(--berenjena);
+    font-size:18px;
+    font-weight:800;
+}
+
+/* PANEL DE PREGUNTAS */
+
+.panel-preguntas {
+    display:flex;
+    flex-direction:column;
+    padding:17px;
+    min-height:620px;
+}
+
+.titulo-preguntas {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:12px;
+}
+
+.contador {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:29px;
+    height:29px;
+    padding:0 8px;
+    border-radius:9px;
+    background:var(--morado-suave);
+    color:var(--morado);
+    font-size:12px;
+    font-weight:800;
+}
+
+#buscar {
+    width:100%;
+    margin-bottom:10px;
+    padding:11px 13px;
+    border:1px solid var(--borde);
+    border-radius:10px;
+    outline:none;
+    background:#FFFBFF;
+    color:var(--texto);
+    font-size:13px;
+    transition:.2s;
+}
+
+#buscar:focus,
+form input:focus {
+    border-color:var(--magenta);
+    box-shadow:0 0 0 3px rgba(201,28,122,.1);
+}
+
+#lista {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    max-height:490px;
+    overflow-y:auto;
+    padding:2px 5px 2px 0;
+    scrollbar-width:thin;
+    scrollbar-color:#D8B8E1 transparent;
+}
+
+.pregunta {
+    width:100%;
+    padding:10px 11px;
+    border:1px solid #F0E5F2;
+    border-radius:10px;
+    background:#FFFBFF;
+    color:var(--texto);
+    text-align:left;
+    font-size:12px;
+    line-height:1.45;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.pregunta:hover,
+.pregunta:focus-visible {
+    background:var(--morado-suave);
+    border-color:#C69BD4;
+    transform:translateX(2px);
+    outline:none;
+}
+
+.nota {
+    margin:12px 0 0;
+    color:var(--secundario);
+    font-size:11px;
+}
+
+/* PANEL DEL CHAT */
+
+.chatpanel {
+    display:flex;
+    flex-direction:column;
+    min-height:620px;
+    padding:0;
+    overflow:hidden;
+}
+
+.chat-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:13px 18px;
+    border-bottom:1px solid var(--borde);
+    background:linear-gradient(110deg,#FFFBFF,#F8EFFB);
+}
+
+.chat-identidad {
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.avatar {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    flex-shrink:0;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--berenjena),var(--magenta));
+    color:white;
+    font-size:20px;
+}
+
+.chat-identidad h2 {
+    font-size:16px;
+}
+
+.chat-identidad p {
+    margin:2px 0 0;
+    color:var(--secundario);
+    font-size:11px;
+}
+
+.estado-online {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:#42865D;
+    font-size:11px;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.estado-online::before {
+    content:"";
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#55B978;
+    box-shadow:0 0 0 3px rgba(85,185,120,.12);
+}
+
+/* MENSAJES */
+
+.mensajes {
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    gap:13px;
+    min-height:380px;
+    height:470px;
+    padding:20px;
+    overflow-y:auto;
+    background:
+        radial-gradient(circle at 90% 10%,rgba(201,28,122,.035),transparent 28%),
+        #FFFCFF;
+    scrollbar-width:thin;
+    scrollbar-color:#D8B8E1 transparent;
+}
+
+.mensaje {
+    max-width:min(82%,650px);
+    padding:13px 16px;
+    border-radius:15px;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+    white-space:pre-wrap;
+    font-size:13px;
+    animation:aparecer .2s ease;
+}
+
+@keyframes aparecer {
+    from {opacity:0;transform:translateY(5px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.mensaje strong {
+    display:block;
+    margin-bottom:5px;
+    font-size:11px;
+    letter-spacing:.2px;
+}
+
+.bot {
+    align-self:flex-start;
+    border:1px solid #EBDCF0;
+    border-bottom-left-radius:4px;
+    background:#F5ECF8;
+    color:#382541;
+}
+
+.bot strong {
+    color:var(--morado);
+}
+
+.usuario {
+    align-self:flex-end;
+    border-bottom-right-radius:4px;
+    background:linear-gradient(135deg,var(--berenjena),#6C267C);
+    color:white;
+}
+
+.usuario strong {
+    color:#F8C9E8;
+}
+
+/* ÁREA PARA ESCRIBIR */
+
+.chat-composer {
+    padding:13px 18px 10px;
+    border-top:1px solid var(--borde);
+    background:white;
+}
+
+form {
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+form input {
+    flex:1;
+    min-width:0;
+    padding:13px 15px;
+    border:1px solid #E4D2E9;
+    border-radius:12px;
+    outline:none;
+    background:#FFFBFF;
+    color:var(--texto);
+    font-size:13px;
+}
+
+.btn {
+    padding:12px 19px;
+    border:0;
+    border-radius:11px;
+    background:linear-gradient(135deg,var(--berenjena),var(--morado));
+    color:white;
+    font-size:13px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn:hover {
+    background:linear-gradient(135deg,var(--morado),var(--magenta));
+    transform:translateY(-1px);
+}
+
+.btn:focus-visible,
+.btn-gemini:focus-visible {
+    outline:3px solid #F5A6D5;
+    outline-offset:3px;
+}
+
+.btn:disabled {
+    opacity:.6;
+    cursor:wait;
+    transform:none;
+}
+
+#estado {
+    min-height:17px;
+    margin:7px 2px 0;
+    color:var(--morado);
+    font-size:11px;
+}
+
+.chat-tools {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:7px;
+}
+
+#limpiar {
+    padding:7px 10px;
+    border:1px solid var(--borde);
+    border-radius:8px;
+    background:white;
+    color:var(--morado);
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+#limpiar:hover {
+    border-color:var(--magenta);
+    background:var(--morado-suave);
+}
+
+.ayuda-escritura {
+    color:var(--secundario);
+    font-size:10px;
+}
+
+/* HERRAMIENTAS Y AVISO */
+
+.chat-extras {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    padding:11px 18px 15px;
+    background:#FFFBFF;
+}
+
+.boton-gemini {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:9px;
+    padding:12px;
+    border:1px solid #EAD9ED;
+    border-radius:12px;
+    background:linear-gradient(120deg,#F7ECFA,#FFF0F7);
+}
+
+.boton-gemini p {
+    margin:0;
+    color:var(--secundario);
+    font-size:10px;
+    line-height:1.45;
+}
+
+.boton-gemini strong {
+    display:block;
+    margin-bottom:2px;
+    color:var(--morado);
+    font-size:12px;
+}
+
+.btn-gemini {
+    flex-shrink:0;
+    padding:9px 11px;
+    border-radius:9px;
+    background:var(--morado);
+    color:white;
+    text-decoration:none;
+    font-size:11px;
+    font-weight:800;
+    transition:.2s;
+}
+
+.btn-gemini:hover {
+    background:var(--magenta);
+    transform:translateY(-1px);
+}
+
+.aviso-chat {
+    display:flex;
+    align-items:center;
+    padding:11px 12px;
+    border:1px solid #F3DDD9;
+    border-radius:12px;
+    background:#FFF6F4;
+    color:#765B59;
+    font-size:10px;
+    line-height:1.5;
+}
+
+/* REGRESO */
+
+.regreso {
+    margin:0 auto 20px;
+    text-align:center;
+}
+
+.btn-regreso {
+    display:inline-block;
+    padding:10px 19px;
+    border-radius:10px;
+    background:var(--magenta);
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:800;
+    transition:.2s;
+}
+
+.btn-regreso:hover {
+    background:var(--morado);
+    transform:translateY(-2px);
+}
+
+/* ERROR DE ACCESO */
+
+.mensaje-error {
+    width:min(650px,92%);
+    margin:65px auto;
+    padding:28px;
+    border:1px solid var(--borde);
+    border-radius:16px;
+    background:white;
+    text-align:center;
+    line-height:1.8;
+    box-shadow:0 5px 18px rgba(63,25,77,.08);
+}
+
+.mensaje-error h2 {
+    color:var(--berenjena);
+}
+
+.mensaje-error p {
+    color:var(--secundario);
+}
+
+.mensaje-error a {
+    color:var(--magenta);
+    font-weight:bold;
+}
+
+/* FOOTER */
+
+footer {
+    padding:16px 15px;
+    background:var(--berenjena);
+    color:white;
+    text-align:center;
+    font-size:11px;
+    line-height:1.7;
+}
+
+footer p {
+    margin:3px;
+}
+
+/* TABLET */
+
+@media(max-width:1000px) {
+    .layout {
+        grid-template-columns:235px minmax(0,1fr);
+        width:97%;
+        gap:12px;
+    }
+
+    .panel-preguntas {
+        padding:14px;
+    }
+
+    .chat-extras {
+        grid-template-columns:1fr;
+    }
+}
+
+/* MÓVIL */
+
+@media(max-width:760px) {
+    .navbar {
+        justify-content:center;
+        padding:9px;
+    }
+
+    .marca {
+        justify-content:center;
+    }
+
+    .nav-links {
+        width:100%;
+        gap:3px;
+    }
+
+    .nav-links a {
+        padding:7px 8px;
+        font-size:11px;
+    }
+
+    .layout {
+        width:94%;
+        margin:12px auto;
+        grid-template-columns:1fr;
+        gap:12px;
+    }
+
+    .panel-preguntas {
+        min-height:auto;
+    }
+
+    #lista {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        max-height:210px;
+        overflow-y:auto;
+    }
+
+    .pregunta {
+        font-size:11px;
+        padding:9px;
+    }
+
+    .chatpanel {
+        min-height:570px;
+    }
+
+    .mensajes {
+        min-height:320px;
+        height:48vh;
+        padding:15px;
+    }
+
+    .mensaje {
+        max-width:90%;
+    }
+
+    .chat-extras {
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:480px) {
+    .panel-preguntas {
+        padding:13px;
+    }
+
+    .panel h2 {
+        font-size:17px;
+    }
+
+    .chat-header {
+        padding:12px;
+    }
+
+    .mensajes {
+        height:43vh;
+        min-height:280px;
+    }
+
+    .chat-composer {
+        padding:11px;
+    }
+
+    form {
+        gap:7px;
+    }
+
+    form input {
+        padding:12px 10px;
+        font-size:12px;
+    }
+
+    form .btn {
+        padding:12px;
+    }
+
+    .chat-tools {
+        align-items:flex-start;
+    }
+
+    .boton-gemini {
+        flex-wrap:wrap;
+    }
+
+    .btn-gemini {
+        text-align:center;
+    }
+
+    #lista {
+        grid-template-columns:1fr;
+        max-height:190px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior:auto!important;
+        animation:none!important;
+        transition:none!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar" aria-label="Navegación principal">
+    <a href="user-panel.html" class="marca">
+        <img src="logo.jpeg" alt="Logo EDUSEX">
+        <span>EDU<span class="marca-acento">SEX</span></span>
+    </a>
+
+    <div class="nav-links">
+        <a href="user-panel.html">Mi espacio</a>
+        <a href="informacion.html">Información</a>
+        <a href="metodos.html">Métodos</a>
+        <a href="centros.html">Centros de apoyo</a>
+        <a href="preguntas.html">Preguntas frecuentes</a>
+        <a href="material.html">Material</a>
+        <a href="campanas.html">Campañas</a>
+        <a href="sep.html">Documentos SEP</a>
+        <a href="chatbot.html" class="activo">ChatBot</a>
+    </div>
+</nav>
+
+<!-- YA NO HAY UN ENCABEZADO GIGANTE.
+     EL CONTENIDO COMIENZA DIRECTAMENTE AQUÍ. -->
+
+<main class="layout">
+
+    <aside class="panel panel-preguntas">
+        <div class="titulo-preguntas">
+            <h2>📚 Preguntas</h2>
+            <span class="contador" id="total">0</span>
+        </div>
+
+        <input
+            id="buscar"
+            type="search"
+            placeholder="⌕ Buscar pregunta..."
+            aria-label="Buscar una pregunta"
+        >
+
+        <div id="lista" aria-label="Preguntas disponibles"></div>
+
+        <p class="nota">
+            Selecciona una pregunta para enviarla al asistente.
+        </p>
+    </aside>
+
+    <section class="panel chatpanel">
+
+        <div class="chat-header">
+            <div class="chat-identidad">
+                <div class="avatar">💬</div>
+                <div>
+                    <h2>Asistente EDUSEX</h2>
+                    <p>Información y orientación educativa</p>
+                </div>
+            </div>
+            <span class="estado-online">Disponible</span>
+        </div>
+
+        <div id="mensajes" class="mensajes" aria-live="polite">
+            <div class="mensaje bot">
+                <strong>EDUSEX</strong>
+                ¡Hola! 💜 Bienvenido a nuestro espacio de orientación.
+                Puedes seleccionar una pregunta de la izquierda o escribir
+                directamente lo que deseas saber.
+            </div>
+        </div>
+
+        <div class="chat-composer">
+            <form id="formulario">
+                <input
+                    id="entrada"
+                    type="text"
+                    placeholder="Escribe tu pregunta aquí..."
+                    aria-label="Escribe tu pregunta"
+                    autocomplete="off"
+                    required
+                >
+                <button id="enviar" class="btn" type="submit">
+                    Enviar ➤
+                </button>
+            </form>
+
+            <p id="estado" aria-live="polite"></p>
+
+            <div class="chat-tools">
+                <button id="limpiar" type="button">
+                    ↻ Limpiar conversación
+                </button>
+                <span class="ayuda-escritura">Tus dudas son importantes 💜</span>
+            </div>
+        </div>
+
+        <div class="chat-extras">
+            <div class="boton-gemini">
+                <p>
+                    <strong>✨ ¿Necesitas más ayuda?</strong>
+                    También puedes consultar Gemini.
+                </p>
+                <a
+                    class="btn-gemini"
+                    href="https://gemini.google.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Abrir Gemini en una pestaña nueva"
+                >
+                    Consultar Gemini ↗
+                </a>
+            </div>
+
+            <div class="aviso-chat">
+                <span>
+                    <strong>Información importante:</strong>
+                    Este chatbot ofrece información educativa general.
+                    No diagnostica ni sustituye una consulta médica.
+                    Verifica las respuestas de IA con fuentes confiables.
+                </span>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<div class="regreso">
+    <a href="user-panel.html" class="btn-regreso">
+        ← Volver a mi espacio
+    </a>
+</div>
+
+<footer>
+    <p>© 2026 EDUSEX | CECyTEM Plantel Villa Victoria</p>
+    <p>Infórmate y decide con libertad 💜</p>
+</footer>
+
+<script>
+
+/*
+  EDUSEX: BASE DE PREGUNTAS Y RESPUESTAS LOCALES.
+  La IA se consulta a través de Flask en /api/chatbot.
+*/
+
+const datos = [
+["¿Qué es la salud sexual?","salud sexual","La salud sexual es el bienestar físico, emocional y social relacionado con la sexualidad. Incluye información confiable, respeto, consentimiento y acceso a servicios de salud."],
+["¿Qué es la salud reproductiva?","salud reproductiva","Es el bienestar relacionado con el sistema reproductivo y las decisiones informadas sobre la reproducción."],
+["¿Qué cambios ocurren durante la adolescencia?","adolescencia|adolescente","La adolescencia es una etapa de cambios físicos, emocionales y sociales. Cada persona se desarrolla a su propio ritmo."],
+["¿Qué es la pubertad?","pubertad","La pubertad es el proceso de cambios físicos y hormonales que ocurre durante el crecimiento."],
+["¿Qué es la menstruación?","menstruacion|regla|periodo menstrual","La menstruación es el sangrado que suele ocurrir como parte del ciclo menstrual. La duración y frecuencia pueden variar."],
+["¿Por qué puede ser irregular la menstruación?","periodo irregular|regla irregular|ciclo irregular","Las irregularidades pueden ser comunes durante la adolescencia. Si el sangrado es muy abundante o el dolor es intenso, consulta a un profesional de salud."],
+["¿Qué es la ovulación?","ovulacion","La ovulación ocurre cuando un ovario libera un óvulo. Su momento puede variar; calcular días no es un método anticonceptivo confiable por sí solo."],
+["¿Qué es el ciclo menstrual?","ciclo menstrual","Es el conjunto de cambios hormonales que prepara al cuerpo para un posible embarazo. Se cuenta desde el primer día de una menstruación hasta el inicio de la siguiente."],
+["¿Qué es un embarazo adolescente?","embarazo adolescente|embarazo en adolescentes","Es un embarazo que ocurre durante la adolescencia. La información, la prevención y el acceso a servicios de salud ayudan a tomar decisiones informadas."],
+["¿Cómo se puede prevenir un embarazo?","prevenir embarazo|evitar embarazo|embarazo no planeado","La prevención incluye información y métodos anticonceptivos. El condón ayuda a reducir el riesgo de embarazo y de muchas ITS. Un profesional puede orientarte sobre otros métodos."],
+["¿Qué métodos anticonceptivos existen?","metodos anticonceptivos|tipos de anticonceptivos","Existen condones, pastillas, implantes, inyecciones, dispositivos intrauterinos y otros métodos. No todos protegen contra las ITS."],
+["¿Para qué sirve el condón?","condon|preservativo","El condón ayuda a prevenir embarazos y reduce el riesgo de muchas infecciones de transmisión sexual cuando se utiliza correctamente."],
+["¿Las pastillas anticonceptivas protegen contra las ITS?","pastillas anticonceptivas","Las pastillas anticonceptivas ayudan a prevenir el embarazo, pero no protegen contra las infecciones de transmisión sexual."],
+["¿Qué es el implante anticonceptivo?","implante anticonceptivo|implante","El implante es una pequeña varilla que personal capacitado coloca bajo la piel del brazo. Libera hormona para prevenir el embarazo durante un periodo determinado."],
+["¿Qué es el DIU?","diu|dispositivo intrauterino","El DIU es un dispositivo que coloca personal de salud dentro del útero. Hay tipos hormonales y de cobre."],
+["¿Qué es la inyección anticonceptiva?","inyeccion anticonceptiva","Es un método hormonal aplicado a intervalos establecidos. No protege contra las ITS."],
+["¿Qué es la anticoncepción de emergencia?","anticoncepcion de emergencia|pastilla del dia siguiente|pastilla de emergencia","La anticoncepción de emergencia puede reducir la posibilidad de embarazo después de una relación sin protección o una falla anticonceptiva. Funciona mejor cuanto antes se utiliza; solicita orientación profesional."],
+["¿Es confiable el coito interrumpido?","coito interrumpido","Es menos confiable que otros métodos anticonceptivos y no protege contra las ITS."],
+["¿Los anticonceptivos causan infertilidad?","fertilidad|infertilidad|anticonceptivos infertilidad","La mayoría de los métodos anticonceptivos reversibles no causan infertilidad permanente. El tiempo para recuperar la fertilidad puede variar según el método."],
+["¿Qué son las ITS?","its|infecciones de transmision sexual|enfermedades sexuales","Las ITS son infecciones que pueden transmitirse principalmente por contacto sexual. Algunas no producen síntomas."],
+["¿Qué es el VIH?","vih","VIH significa virus de la inmunodeficiencia humana. Afecta al sistema inmunitario y existe tratamiento que permite controlar la infección."],
+["¿Cuál es la diferencia entre VIH y sida?","vih y sida|diferencia entre vih y sida","El VIH es el virus; el sida es una etapa avanzada de la infección cuando no se recibe tratamiento adecuado."],
+["¿Cómo se pueden prevenir las ITS?","prevenir its|prevencion its","El uso correcto del condón, las pruebas, las vacunas disponibles y la atención médica ayudan a reducir riesgos."],
+["¿Una ITS puede no tener síntomas?","its sin sintomas|sin sintomas","Sí, algunas ITS pueden no presentar síntomas. Si hubo una posible exposición, consulta sobre pruebas y prevención."],
+["¿Qué hago si creo tener una ITS?","sintomas its|creo que tengo una its|posible its","Acude a un centro de salud para recibir orientación y pruebas. Evita automedicarte."],
+["¿Qué es el VPH?","vph|papiloma humano","El virus del papiloma humano es común. Algunos tipos pueden causar verrugas y otros se relacionan con ciertos cánceres. La vacunación ayuda a prevenir complicaciones."],
+["¿Existe una vacuna contra el VPH?","vacuna vph|vacuna papiloma","Sí, existe una vacuna contra el VPH. Pregunta en tu centro de salud por las recomendaciones y el esquema disponible."],
+["¿Qué es el consentimiento?","consentimiento","El consentimiento es un acuerdo libre, claro e informado. Puede retirarse en cualquier momento; la presión o el miedo no significan consentimiento."],
+["¿Puedo cambiar de opinión?","cambiar de opinion|retirar consentimiento","Sí. Cualquier persona puede cambiar de opinión en cualquier momento y la otra persona debe respetar esa decisión."],
+["¿Qué son los límites personales?","limites personales|poner limites","Los límites personales expresan qué te hace sentir cómodo o incómodo. Puedes comunicarlos con claridad y pedir apoyo si no se respetan."],
+["¿Qué hago si mi pareja me presiona?","me presiona|presion sexual|presion de pareja","No tienes que hacer nada que no quieras. Busca apoyo de una persona adulta de confianza, orientador escolar o profesional de salud."],
+["¿Cómo es una relación saludable?","relacion saludable|relacion sana","Una relación saludable incluye respeto, confianza, comunicación, límites y libertad. No debe incluir amenazas, control ni presión."],
+["¿Qué es la violencia en el noviazgo?","violencia en el noviazgo|abuso en pareja","La violencia puede incluir control, amenazas, insultos, aislamiento o agresiones. No es culpa de quien la vive; busca apoyo seguro."],
+["¿Qué riesgos tiene compartir imágenes íntimas?","sexting|foto intima|comparten una foto|difunden imagen","Compartir imágenes íntimas puede implicar riesgos de privacidad y presión. Nunca debes sentirte obligado a enviar contenido íntimo. Si alguien difunde una imagen tuya, pide ayuda a una persona de confianza y reporta el contenido."],
+["¿Cómo puedo cuidar mi privacidad digital?","privacidad digital|seguridad digital","Protege tus datos, usa contraseñas seguras, revisa la privacidad de tus cuentas y evita compartir información íntima por presión."],
+["¿Cómo hablo con mi pareja sobre anticonceptivos?","hablar con mi pareja|hablar anticonceptivos","Busca un momento tranquilo, expresa tus límites y escucha a la otra persona. La decisión debe ser libre y sin presión."],
+["¿Hay servicios de salud para adolescentes?","servicios para adolescentes|edad centro de salud","Puedes solicitar información preventiva durante la adolescencia. Pregunta qué servicios para adolescentes ofrece tu unidad de salud."],
+["¿Puedo informarme si no tengo vida sexual?","sin vida sexual|aunque no tenga vida sexual","¡Claro que puedes informarte! Aprender sobre salud sexual ayuda a conocer tus derechos y tomar decisiones informadas."],
+["¿Qué es la educación sexual integral?","educacion sexual integral|educacion sexual","Es información adecuada a la edad sobre el cuerpo, las emociones, las relaciones, el consentimiento, la prevención y los derechos."],
+["¿Qué retos puede enfrentar un embarazo adolescente?","riesgos embarazo adolescente|complicaciones embarazo","Puede implicar mayores necesidades de atención médica y retos escolares, familiares y económicos. Cada situación requiere atención respetuosa."],
+["¿Cómo apoyar a una amiga embarazada?","apoyar adolescente embarazada|amiga embarazada","Escucha sin juzgar, respeta sus decisiones y anímala a recibir atención prenatal y apoyo de personas de confianza."],
+["¿Qué hago si creo que estoy embarazada?","creo que estoy embarazada|posible embarazo|prueba embarazo","Una prueba de embarazo puede ayudar a aclararlo. Acude a un centro de salud para recibir orientación y atención."],
+["¿Cuándo puedo hacerme una prueba de embarazo?","cuando hacer prueba embarazo|prueba de embarazo cuando","Muchas pruebas son más confiables desde el primer día de retraso menstrual. Sigue las instrucciones y consulta si el retraso continúa."],
+["¿Qué es la planificación familiar?","planificacion familiar","La planificación familiar ayuda a tomar decisiones informadas sobre si tener hijos y cuándo, con acceso a anticonceptivos y orientación."],
+["¿Cuáles son los derechos sexuales y reproductivos?","derechos sexuales|derechos reproductivos","Incluyen el derecho a recibir información, acceder a servicios de salud, tener privacidad y tomar decisiones libres de violencia y discriminación."],
+["¿Qué significa la confidencialidad médica?","confidencialidad medica|confidencialidad","El personal de salud protege tu información privada, con excepciones previstas por la ley. Puedes preguntar cómo se maneja la confidencialidad."],
+["¿Qué hago si me da pena preguntar?","pena preguntar|me da pena|verguenza preguntar","Es normal sentir vergüenza. Puedes escribir tus preguntas o hablar en privado con personal de salud. Mereces recibir información respetuosa."],
+["¿Dónde puedo recibir orientación confiable?","orientacion confiable|donde recibir ayuda|centro de salud","Puedes acudir a un centro de salud o a servicios de atención para adolescentes. Visita la sección Centros de consulta de EDUSEX para buscar opciones."],
+["¿Qué hago ante una urgencia de salud?","duda urgente|urgencia de salud","Este chatbot no diagnostica. Ante dolor intenso, sangrado abundante, desmayo o peligro inmediato, busca atención médica urgente."],
+["¿Es recomendable automedicarse?","automedicarme|automedicacion","No es recomendable automedicarse. Los síntomas pueden tener distintas causas; consulta a un profesional de salud."],
+["¿Cuándo debo hacerme una prueba de ITS o VIH?","prueba de its|pruebas its|prueba vih","Las pruebas buscan detectar una infección específica. El tipo y el momento adecuado dependen de cada situación; consulta a un servicio de salud."],
+["¿Qué es la doble protección?","doble proteccion","La doble protección combina un método anticonceptivo eficaz para prevenir el embarazo con el condón para reducir el riesgo de ITS."],
+["¿Qué efectos secundarios pueden tener los anticonceptivos?","efectos secundarios anticonceptivos|efectos anticonceptivos","Los efectos dependen del método y de la persona. Si son intensos o te preocupan, consulta al personal de salud."],
+["¿Qué hago si vivo abuso sexual?","abuso sexual|vivi abuso|sufri abuso|me paso algo sexual","No es tu culpa. Busca apoyo de una persona adulta de confianza o profesional de salud. Si estás en peligro inmediato, contacta servicios de emergencia."],
+["¿Qué es la orientación sexual?","orientacion sexual","La orientación sexual describe hacia quién puede sentir una persona atracción afectiva, romántica o sexual. Todas las personas merecen respeto."],
+["¿Qué es la identidad de género?","identidad de genero","La identidad de género es la vivencia interna que cada persona tiene de su género. Todas las personas deben ser tratadas con respeto."],
+["¿Por qué es importante respetar la diversidad?","diversidad|respeto a la diversidad","Respetar la diversidad significa tratar a las personas con dignidad, sin burlas, discriminación ni violencia."],
+["¿Cómo puedo cuidar mi bienestar emocional?","bienestar emocional|salud emocional","Habla con personas de confianza, descansa y busca apoyo profesional si algo te preocupa o afecta tu vida cotidiana."],
+["¿El chatbot puede sustituir a un médico?","reemplaza medico|es un medico|diagnostico","No. EDUSEX ofrece información educativa general; no puede diagnosticar ni sustituir una consulta médica."]
+];
+
+// NORMALIZAR TEXTO
+
+function norm(texto) {
+    return texto
+        .toLocaleLowerCase("es-MX")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[¿?¡!.,;:()[\]{}"']/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+const lista = document.getElementById("lista");
+const buscar = document.getElementById("buscar");
+const mensajes = document.getElementById("mensajes");
+const entrada = document.getElementById("entrada");
+const estado = document.getElementById("estado");
+const formulario = document.getElementById("formulario");
+const botonEnviar = document.getElementById("enviar");
+
+document.getElementById("total").textContent = datos.length;
+
+// CREAR MENSAJES DE FORMA SEGURA
+
+function addMessage(texto, tipo, nombre) {
+    const mensaje = document.createElement("div");
+    mensaje.className = "mensaje " + tipo;
+
+    const nombreElemento = document.createElement("strong");
+    nombreElemento.textContent = nombre;
+
+    mensaje.appendChild(nombreElemento);
+    mensaje.appendChild(document.createTextNode(texto));
+
+    mensajes.appendChild(mensaje);
+    mensajes.scrollTop = mensajes.scrollHeight;
+}
+
+// BUSCAR RESPUESTA LOCAL
+
+function answer(preguntaUsuario) {
+    const texto = norm(preguntaUsuario);
+    const palabrasUsuario = texto.split(" ").filter(p => p.length > 2);
+
+    let mejorRespuesta = null;
+    let mejorPuntuacion = 0;
+
+    for (const dato of datos) {
+        const preguntaBase = norm(dato[0]);
+
+        if (texto === preguntaBase) {
+            return dato[2];
+        }
+
+        for (const palabraClave of dato[1].split("|")) {
+            const clave = norm(palabraClave);
+
+            if (texto === clave || texto.includes(clave)) {
+                const puntuacion = 100 + clave.length;
+
+                if (puntuacion > mejorPuntuacion) {
+                    mejorPuntuacion = puntuacion;
+                    mejorRespuesta = dato;
+                }
+            } else if (clave.includes(texto) && texto.length >= 4) {
+                const puntuacion = 45 + texto.length;
+
+                if (puntuacion > mejorPuntuacion) {
+                    mejorPuntuacion = puntuacion;
+                    mejorRespuesta = dato;
+                }
+            }
+
+            const palabras = clave.split(" ").filter(p => p.length > 2);
+            if (!palabras.length) continue;
+
+            const coincidencias = palabras.filter(p =>
+                palabrasUsuario.includes(p)
+            ).length;
+
+            if (coincidencias > 0) {
+                let puntuacion = (coincidencias / palabras.length) * 35;
+
+                if (coincidencias === palabras.length) {
+                    puntuacion += 15;
+                }
+
+                if (puntuacion > mejorPuntuacion) {
+                    mejorPuntuacion = puntuacion;
+                    mejorRespuesta = dato;
+                }
+            }
+        }
+
+        const palabrasBase = preguntaBase.split(" ").filter(p => p.length > 2);
+        const coincidenciasPregunta = palabrasBase.filter(p =>
+            palabrasUsuario.includes(p)
+        ).length;
+
+        if (palabrasBase.length && coincidenciasPregunta >= 2) {
+            const puntuacion =
+                (coincidenciasPregunta / palabrasBase.length) * 32;
+
+            if (puntuacion > mejorPuntuacion) {
+                mejorPuntuacion = puntuacion;
+                mejorRespuesta = dato;
+            }
+        }
+    }
+
+    if (mejorRespuesta && mejorPuntuacion >= 20) {
+        return mejorRespuesta[2];
+    }
+
+    return "No encontré una respuesta adecuada. Intenta preguntar de otra manera o consulta un centro de salud. Puedes preguntar sobre anticonceptivos, ITS, menstruación, consentimiento o prevención.";
+}
+
+// CONEXIÓN CON IA MEDIANTE FLASK
+
+async function consultarIA(pregunta) {
+    const respuesta = await fetch("/api/chatbot", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ pregunta: pregunta })
+    });
+
+    const resultado = await respuesta.json();
+
+    if (!respuesta.ok) {
+        throw new Error(
+            resultado.error || "No fue posible consultar la IA."
+        );
+    }
+
+    if (!resultado.respuesta) {
+        throw new Error("La IA no devolvió una respuesta.");
+    }
+
+    return resultado.respuesta;
+}
+
+// ENVIAR PREGUNTA
+
+async function send(texto) {
+    const pregunta = texto.trim();
+
+    if (!pregunta || botonEnviar.disabled) return;
+
+    addMessage(pregunta, "usuario", "Tú");
+
+    entrada.value = "";
+    entrada.disabled = true;
+    botonEnviar.disabled = true;
+    botonEnviar.textContent = "Consultando...";
+    estado.textContent = "EDUSEX está preparando tu respuesta...";
+
+    try {
+        const respuesta = await consultarIA(pregunta);
+
+        addMessage(respuesta, "bot", "EDUSEX · Asistente IA");
+        estado.textContent = "Respuesta generada por la IA.";
+
+    } catch (error) {
+        console.error("Error al consultar EDUSEX IA:", error);
+
+        const respuestaLocal = answer(pregunta);
+
+        addMessage(respuestaLocal, "bot", "EDUSEX · Respuesta local");
+
+        estado.textContent =
+            "La IA no está disponible. Se utilizó la respuesta local.";
+
+    } finally {
+        entrada.disabled = false;
+        botonEnviar.disabled = false;
+        botonEnviar.textContent = "Enviar ➤";
+        entrada.focus();
+    }
+}
+
+// MOSTRAR PREGUNTAS
+
+function draw(filtro = "") {
+    lista.replaceChildren();
+
+    const textoFiltro = norm(filtro);
+
+    const encontradas = datos
+        .map((dato, indice) => ({ dato, indice }))
+        .filter(({ dato }) =>
+            norm(dato[0] + " " + dato[1]).includes(textoFiltro)
+        );
+
+    if (!encontradas.length) {
+        const aviso = document.createElement("p");
+        aviso.textContent =
+            "No encontré preguntas con ese texto. Intenta con otra palabra.";
+        aviso.className = "nota";
+        lista.appendChild(aviso);
+        return;
+    }
+
+    encontradas.forEach(({ dato, indice }) => {
+        const boton = document.createElement("button");
+        boton.className = "pregunta";
+        boton.type = "button";
+        boton.textContent = (indice + 1) + ". " + dato[0];
+
+        boton.addEventListener("click", () => {
+            send(dato[0]);
+        });
+
+        lista.appendChild(boton);
+    });
+}
+
+// EVENTOS
+
+formulario.addEventListener("submit", evento => {
+    evento.preventDefault();
+    send(entrada.value);
+});
+
+buscar.addEventListener("input", () => {
+    draw(buscar.value);
+});
+
+document.getElementById("limpiar").addEventListener("click", () => {
+    if (botonEnviar.disabled) return;
+
+    mensajes.replaceChildren();
+
+    addMessage(
+        "¡Hola! 💜 Bienvenido a nuestro espacio de orientación. Puedes seleccionar una pregunta de la izquierda o escribir directamente lo que deseas saber.",
+        "bot",
+        "EDUSEX"
+    );
+
+    estado.textContent = "Conversación limpiada.";
+    entrada.focus();
+});
+
+// INICIAR
+
+draw();
+
+</script>
+
+<!-- VALIDACIÓN DE SESIÓN SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const supabaseClient = window.edusexSupabase;
+
+    function mostrarError(titulo, mensaje, enlace, textoEnlace) {
+        document.body.innerHTML = "";
+
+        const main = document.createElement("main");
+        main.className = "mensaje-error";
+
+        const h2 = document.createElement("h2");
+        h2.textContent = titulo;
+
+        const p = document.createElement("p");
+        p.textContent = mensaje;
+
+        const a = document.createElement("a");
+        a.href = enlace;
+        a.textContent = textoEnlace;
+
+        main.append(h2, p, a);
+        document.body.appendChild(main);
+    }
+
+    if (!supabaseClient) {
+        mostrarError(
+            "No se pudo conectar con EDUSEX",
+            "Verifica la conexión e intenta nuevamente.",
+            "user-login.html",
+            "Volver al inicio de sesión"
+        );
+        return;
+    }
+
+    try {
+        const {
+            data: sessionData,
+            error: sessionError
+        } = await supabaseClient.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+            window.location.replace("user-login.html");
+            return;
+        }
+
+        const usuario = sessionData.session.user;
+
+        const {
+            data: perfil,
+            error: perfilError
+        } = await supabaseClient
+            .from("profiles")
+            .select("role")
+            .eq("id", usuario.id)
+            .single();
+
+        if (perfilError || !perfil) {
+            console.error("Error al consultar el perfil:", perfilError);
+
+            mostrarError(
+                "No se pudo verificar tu acceso",
+                "Tu sesión sigue activa, pero no fue posible consultar tu perfil. Intenta nuevamente.",
+                "user-panel.html",
+                "Volver a mi espacio"
+            );
+            return;
+        }
+
+        if (perfil.role === "admin") {
+            window.location.replace("admin.html");
+            return;
+        }
+
+        if (perfil.role !== "user") {
+            window.location.replace("user-login.html");
+            return;
+        }
+
+    } catch (error) {
+        console.error("Error al verificar el acceso:", error);
+
+        mostrarError(
+            "Error de conexión",
+            "No fue posible verificar tu acceso. Intenta nuevamente.",
+            "user-panel.html",
+            "Volver a mi espacio"
+        );
+    }
+
+});
+</script>
+
+</body>
+</html>

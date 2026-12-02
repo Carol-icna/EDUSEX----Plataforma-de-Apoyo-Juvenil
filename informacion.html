@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Información general sobre salud sexual, prevención y bienestar juvenil en EDUSEX.">
+    <meta name="theme-color" content="#3F194D">
+
+    <title>EDUSEX | Información general</title>
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        :root {
+            --berenjena: #3F194D;
+            --purpura: #68097E;
+            --magenta: #C91C7A;
+            --coral: #E8675C;
+            --ambar: #FFCA06;
+            --fondo: #FFF7FC;
+            --blanco: #FFFFFF;
+            --texto: #34213B;
+            --secundario: #6B5870;
+            --borde: #EAD9ED;
+            --sombra: 0 8px 25px rgba(63, 25, 77, .07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* NAVEGACIÓN */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 12px 5%;
+            background: var(--blanco);
+            box-shadow: 0 4px 15px rgba(63, 25, 77, .10);
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            color: var(--berenjena);
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .navbar .logo img {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .marca-sex {
+            color: var(--magenta);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 8px 10px;
+            border-radius: 9px;
+            color: var(--berenjena);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            background: #F8EAF8;
+            color: var(--magenta);
+        }
+
+        .nav-links .link-espacio {
+            background: var(--berenjena);
+            color: white;
+        }
+
+        .nav-links .link-espacio:hover {
+            background: var(--magenta);
+            color: white;
+        }
+
+        /* ENCABEZADO */
+
+        .encabezado-pagina {
+            padding: 55px 20px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(
+                120deg,
+                var(--berenjena),
+                var(--purpura),
+                var(--magenta)
+            );
+        }
+
+        .etiqueta {
+            display: inline-block;
+            padding: 6px 14px;
+            margin-bottom: 13px;
+            border: 1px solid #FFFFFF70;
+            border-radius: 25px;
+            color: #FFEAF8;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .encabezado-pagina h1 {
+            font-size: clamp(27px, 5vw, 37px);
+            margin-bottom: 8px;
+        }
+
+        .encabezado-pagina p {
+            color: #F8EAF8;
+            font-size: 15px;
+        }
+
+        /* CONTENIDO */
+
+        .contenido {
+            width: min(100% - 36px, 1050px);
+            margin: 38px auto;
+        }
+
+        .introduccion {
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 19px;
+            padding: 27px;
+            margin-bottom: 27px;
+            box-shadow: var(--sombra);
+        }
+
+        .imagen-informacion {
+            display: block;
+            width: 100%;
+            max-width: 750px;
+            max-height: 420px;
+            margin: 0 auto 25px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(63, 25, 77, .12);
+        }
+
+        .contenido h2 {
+            color: var(--berenjena);
+            font-size: 22px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .contenido p {
+            color: var(--secundario);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* BLOQUES */
+
+        .bloque {
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 17px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 14px rgba(63, 25, 77, .04);
+            transition: .2s;
+        }
+
+        .bloque:hover {
+            border-color: #D8B8E0;
+            box-shadow: var(--sombra);
+        }
+
+        .bloque-titulo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 13px;
+        }
+
+        .icono {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #F8EAF8;
+            font-size: 22px;
+        }
+
+        /* TEMAS */
+
+        .lista-temas {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            list-style: none;
+            margin-top: 18px;
+        }
+
+        .lista-temas li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px;
+            border: 1px solid var(--borde);
+            border-radius: 11px;
+            background: #FFFAFD;
+            color: var(--secundario);
+            font-size: 13px;
+        }
+
+        .lista-temas li span {
+            color: var(--magenta);
+            font-weight: bold;
+        }
+
+        /* AVISO */
+
+        .aviso {
+            margin: 25px 0;
+            padding: 20px;
+            border-left: 5px solid var(--magenta);
+            border-radius: 12px;
+            background: #FCEAF5;
+        }
+
+        .aviso strong {
+            display: block;
+            color: var(--berenjena);
+            margin-bottom: 5px;
+        }
+
+        .aviso p {
+            font-size: 13px;
+        }
+
+        /* BOTÓN */
+
+        .zona-regreso {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0 15px;
+        }
+
+        .boton-volver {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 23px;
+            border-radius: 25px;
+            background: var(--berenjena);
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .boton-volver:hover {
+            background: var(--magenta);
+            transform: translateY(-2px);
+        }
+
+        /* PIE DE PÁGINA */
+
+        .footer {
+            margin-top: 45px;
+            padding: 28px 15px;
+            background: var(--berenjena);
+            color: #F8EAF8;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .footer img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+            background: white;
+            padding: 3px;
+            border-radius: 11px;
+            margin-bottom: 10px;
+        }
+
+        .footer p {
+            margin: 4px 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 10px;
+            }
+
+            .nav-links {
+                width: 100%;
+                gap: 3px;
+            }
+
+            .nav-links a {
+                padding: 7px 8px;
+                font-size: 11px;
+            }
+
+            .encabezado-pagina {
+                padding: 38px 18px;
+            }
+
+            .encabezado-pagina p {
+                font-size: 13px;
+            }
+
+            .contenido {
+                width: calc(100% - 24px);
+                margin: 23px auto;
+            }
+
+            .introduccion,
+            .bloque {
+                padding: 19px;
+            }
+
+            .contenido h2 {
+                font-size: 19px;
+            }
+
+            .imagen-informacion {
+                max-height: 300px;
+            }
+
+            .lista-temas {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="navbar" aria-label="Navegación principal">
+
+        <a href="user-panel.html" class="logo">
+            <img src="logo.jpeg" alt="Logotipo de EDUSEX">
+            <span>EDU<span class="marca-sex">SEX</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="user-panel.html" class="link-espacio">← Mi espacio</a>
+            <a href="informacion.html">Información</a>
+            <a href="metodos.html">Métodos</a>
+            <a href="centros.html">Centros</a>
+            <a href="preguntas.html">Preguntas</a>
+            <a href="material.html">Material</a>
+            <a href="campanas.html">Campañas</a>
+            <a href="sep.html">SEP</a>
+            <a href="chatbot.html">Chatbot</a>
+        </div>
+
+    </nav>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado-pagina">
+        <span class="etiqueta">CONOCE Y APRENDE</span>
+        <h1>Información general</h1>
+        <p>Conocimiento, prevención y decisiones informadas.</p>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+
+        <!-- INTRODUCCIÓN -->
+        <section class="introduccion">
+
+            <img
+                class="imagen-informacion"
+                src="precoz.jpeg"
+                alt="Imagen de información educativa sobre salud sexual"
+                loading="lazy"
+            >
+
+            <h2>¿Por qué es importante informarse?</h2>
+
+            <p>
+                Contar con información confiable ayuda a comprender la salud
+                sexual, reconocer situaciones de riesgo, conocer medidas
+                de prevención y tomar decisiones con responsabilidad.
+                La educación y el acceso a orientación adecuada permiten
+                desarrollar conocimientos para el cuidado del bienestar
+                personal y colectivo.
+            </p>
+
+        </section>
+
+        <!-- PREVENCIÓN -->
+        <section class="bloque">
+
+            <div class="bloque-titulo">
+                <div class="icono">💗</div>
+                <h2>Prevención del embarazo adolescente</h2>
+            </div>
+
+            <p>
+                La prevención requiere educación integral, acceso a orientación
+                profesional, comunicación respetuosa y conocimiento de los
+                métodos anticonceptivos. Las decisiones deben tomarse de
+                manera informada, libre de presiones y con respeto a los
+                derechos de cada persona.
+            </p>
+
+        </section>
+
+        <!-- TEMAS -->
+        <section class="bloque">
+
+            <div class="bloque-titulo">
+                <div class="icono">📚</div>
+                <h2>Temas que puedes explorar</h2>
+            </div>
+
+            <p>
+                En EDUSEX puedes encontrar información educativa sobre
+                diferentes temas relacionados con la salud y el bienestar.
+            </p>
+
+            <ul class="lista-temas">
+                <li><span>✦</span> Salud sexual y reproductiva.</li>
+                <li><span>✦</span> Consentimiento, límites y respeto.</li>
+                <li><span>✦</span> Prevención de infecciones de transmisión sexual.</li>
+                <li><span>✦</span> Métodos anticonceptivos y orientación profesional.</li>
+                <li><span>✦</span> Redes de apoyo para adolescentes.</li>
+            </ul>
+
+        </section>
+
+        <!-- AVISO -->
+        <aside class="aviso">
+            <strong>Información importante 💜</strong>
+            <p>
+                Ante dudas personales sobre salud sexual, consulta a personal
+                de salud capacitado. El contenido de esta página tiene fines
+                educativos y no sustituye la atención profesional.
+            </p>
+        </aside>
+
+        <!-- REGRESO -->
+        <div class="zona-regreso">
+            <a class="boton-volver" href="user-panel.html">
+                ← Volver a mi espacio
+            </a>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <img src="logo.jpeg" alt="Logotipo de EDUSEX">
+        <p><strong>EDUSEX | Proyecto educativo del CECyTEM</strong></p>
+        <p>Informar, orientar y promover decisiones responsables.</p>
+        <p>© 2026 EDUSEX. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <!-- VERIFICACIÓN DE SESIÓN -->
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const supabaseClient = window.edusexSupabase;
+
+            if (!supabaseClient) {
+                window.location.replace("user-login.html");
+                return;
+            }
+
+            try {
+                const {
+                    data: { session },
+                    error
+                } = await supabaseClient.auth.getSession();
+
+                if (error || !session) {
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+                const {
+                    data: perfil,
+                    error: perfilError
+                } = await supabaseClient
+                    .from("profiles")
+                    .select("role")
+                    .eq("id", session.user.id)
+                    .single();
+
+                if (perfilError || !perfil) {
+                    console.error(
+                        "No se pudo verificar el perfil:",
+                        perfilError
+                    );
+                    document.body.innerHTML =
+                        "<main style='padding:40px;text-align:center;font-family:Arial'>" +
+                        "<h2>No se pudo verificar tu perfil</h2>" +
+                        "<p>Intenta nuevamente o contacta al administrador.</p>" +
+                        "<a href='user-panel.html'>Volver a mi espacio</a>" +
+                        "</main>";
+                    return;
+                }
+
+                if (perfil.role === "admin") {
+                    window.location.replace("admin.html");
+                    return;
+                }
+
+                if (perfil.role !== "user") {
+                    await supabaseClient.auth.signOut();
+                    window.location.replace("user-login.html");
+                }
+
+            } catch (error) {
+                console.error("Error al verificar la sesión:", error);
+                window.location.replace("user-login.html");
+            }
+        });
+    </script>
+
+</body>
+</html>

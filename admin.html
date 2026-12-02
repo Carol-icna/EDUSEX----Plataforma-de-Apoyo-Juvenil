@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel Administrativo | EduSex</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        :root {
+            --berenjena: #3F194D;
+            --purpura: #68097E;
+            --magenta: #C91C7A;
+            --coral: #E8675C;
+            --ambar: #FFCA06;
+            --fondo: #FFF7FC;
+            --blanco: #FFFFFF;
+            --texto: #34213B;
+            --secundario: #6B5870;
+            --borde: #EAD9ED;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* MENÚ LATERAL */
+
+        .sidebar {
+            width: 255px;
+            background: var(--berenjena);
+            color: white;
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            margin-bottom: 35px;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: contain;
+            background: white;
+            padding: 3px;
+            border: 2px solid var(--ambar);
+        }
+
+        .brand h2 {
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .brand small {
+            display: block;
+            color: #E5CDEB;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .menu-title {
+            color: #D8BBDD;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 12px;
+            margin-bottom: 12px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #F4EAF5;
+            padding: 13px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: var(--purpura);
+            color: white;
+        }
+
+        .menu a.active {
+            border-left: 4px solid var(--ambar);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .sidebar-footer button {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #9B7BA5;
+            background: transparent;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .sidebar-footer button:hover {
+            background: var(--magenta);
+            border-color: var(--magenta);
+        }
+
+        .sidebar-footer button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: var(--berenjena);
+            font-size: 27px;
+        }
+
+        .topbar p {
+            color: var(--secundario);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border: 1px solid var(--borde);
+            padding: 10px 15px;
+            border-radius: 12px;
+        }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            background: #F5E5F6;
+            color: var(--purpura);
+            border-radius: 50%;
+            font-size: 19px;
+        }
+
+        .admin-profile strong {
+            font-size: 13px;
+        }
+
+        .admin-profile small {
+            display: block;
+            color: var(--secundario);
+            margin-top: 4px;
+        }
+
+        /* BIENVENIDA */
+
+        .welcome {
+            background: linear-gradient(
+                115deg,
+                var(--berenjena),
+                var(--purpura),
+                var(--magenta)
+            );
+            padding: 30px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #F7EAF8;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .welcome-decoration {
+            position: absolute;
+            right: 35px;
+            top: -30px;
+            font-size: 120px;
+            color: #FFFFFF18;
+            font-weight: bold;
+            pointer-events: none;
+        }
+
+        /* ESTADÍSTICAS */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            color: var(--berenjena);
+            font-size: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            padding: 20px;
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px #3F194D12;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .icon-purple {
+            background: #F0E5F5;
+        }
+
+        .icon-pink {
+            background: #FCE5F1;
+        }
+
+        .icon-coral {
+            background: #FCE9E5;
+        }
+
+        .icon-yellow {
+            background: #FFF5CE;
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
+            color: var(--berenjena);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: var(--secundario);
+            font-size: 13px;
+        }
+
+        /* ACCESOS RÁPIDOS */
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .quick-card {
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            padding: 22px;
+            transition: .3s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #3F194D12;
+        }
+
+        .quick-card h3 {
+            color: var(--berenjena);
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .quick-card p {
+            color: var(--secundario);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 17px;
+        }
+
+        .quick-button {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--purpura);
+            color: white;
+            padding: 10px 17px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .quick-button:hover {
+            background: var(--magenta);
+        }
+
+        .quick-button:focus-visible,
+        .menu a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--ambar);
+            outline-offset: 3px;
+        }
+
+        .footer {
+            margin-top: 35px;
+            text-align: center;
+            color: var(--secundario);
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 750px) {
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar-footer {
+                margin-top: 15px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-decoration {
+                display: none;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- MENÚ LATERAL -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img
+                src="logo.jpeg"
+                alt="Logo oficial de EDUSEX"
+                class="brand-logo"
+            >
+
+            <div>
+                <h2>EDUSEX</h2>
+                <small>Administración</small>
+            </div>
+
+        </div>
+
+        <p class="menu-title">MENÚ PRINCIPAL</p>
+
+        <nav class="menu" aria-label="Menú administrativo">
+
+            <a href="admin.html" class="active" aria-current="page">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="admin-articulos.html">
+                <span>▤</span> Artículos
+            </a>
+
+            <a href="admin-categorias.html">
+                <span>▧</span> Categorías
+            </a>
+
+            <a href="admin-directorio.html">
+                <span>♡</span> Directorio de ayuda
+            </a>
+
+            <a href="admin-usuarios.html">
+                <span>♙</span> Usuarios
+            </a>
+
+            <a href="admin-contactos.html">
+                <span>✉</span> Contactos
+            </a>
+
+            <a href="admin-sep.html">
+                <span>📚</span> Información oficial de la SEP
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <button id="logoutButton" type="button">
+                ↪ Cerrar sesión
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Panel de administración</h1>
+                <p>Gestiona y supervisa el contenido de EduSex.</p>
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="profile-icon">♙</div>
+
+                <div>
+                    <strong id="adminName">Administrador</strong>
+                    <small>Administrador</small>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- BIENVENIDA -->
+
+        <section class="welcome">
+
+            <h2>¡Bienvenido a EduSex! 💜</h2>
+
+            <p>
+                Este es tu espacio de administración.
+                Desde aquí podrás gestionar los recursos educativos,
+                artículos, categorías, directorios de ayuda y
+                documentos oficiales de la plataforma.
+            </p>
+
+            <div class="welcome-decoration" aria-hidden="true">E</div>
+
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+
+        <section aria-labelledby="resumenTitulo">
+
+            <div class="section-heading">
+                <h2 id="resumenTitulo">Resumen general</h2>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon icon-purple">▤</div>
+
+                    <h3 id="totalArticulos">--</h3>
+
+                    <p>Artículos publicados</p>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon icon-pink">▧</div>
+
+                    <h3 id="totalCategorias">--</h3>
+
+                    <p>Categorías registradas</p>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon icon-coral">♡</div>
+
+                    <h3 id="totalDirectorio">--</h3>
+
+                    <p>Recursos de ayuda</p>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon icon-yellow">♙</div>
+
+                    <h3 id="totalUsuarios">--</h3>
+
+                    <p>Usuarios registrados</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ACCESOS RÁPIDOS -->
+
+        <section aria-labelledby="administracionTitulo">
+
+            <div class="section-heading">
+                <h2 id="administracionTitulo">Administración de contenido</h2>
+            </div>
+
+            <div class="quick-grid">
+
+                <article class="quick-card">
+
+                    <h3>📚 Artículos educativos</h3>
+
+                    <p>
+                        Crea, modifica y administra los artículos
+                        informativos de EduSex.
+                    </p>
+
+                    <a href="admin-articulos.html" class="quick-button">
+                        Gestionar artículos
+                    </a>
+
+                </article>
+
+                <article class="quick-card">
+
+                    <h3>🗂️ Categorías</h3>
+
+                    <p>
+                        Organiza los contenidos por temas y
+                        categorías educativas.
+                    </p>
+
+                    <a href="admin-categorias.html" class="quick-button">
+                        Gestionar categorías
+                    </a>
+
+                </article>
+
+                <article class="quick-card">
+
+                    <h3>💜 Directorio de ayuda</h3>
+
+                    <p>
+                        Administra instituciones y recursos
+                        de orientación y apoyo.
+                    </p>
+
+                    <a href="admin-directorio.html" class="quick-button">
+                        Gestionar directorio
+                    </a>
+
+                </article>
+
+                <article class="quick-card">
+
+                    <h3>👥 Usuarios</h3>
+
+                    <p>
+                        Consulta y administra los registros
+                        de usuarios de la plataforma.
+                    </p>
+
+                    <a href="admin-usuarios.html" class="quick-button">
+                        Gestionar usuarios
+                    </a>
+
+                </article>
+
+                <article class="quick-card">
+
+                    <h3>📖 Información oficial de la SEP</h3>
+
+                    <p>
+                        Consulta y administra documentos institucionales
+                        y materiales educativos relacionados con la
+                        prevención del embarazo adolescente.
+                    </p>
+
+                    <a href="admin-sep.html" class="quick-button">
+                        Gestionar información SEP
+                    </a>
+
+                </article>
+
+                <article class="quick-card">
+
+                    <h3>✉️ Mensajes de contacto</h3>
+
+                    <p>
+                        Consulta los mensajes enviados por los
+                        visitantes de la plataforma.
+                    </p>
+
+                    <a href="admin-contactos.html" class="quick-button">
+                        Revisar contactos
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 EduSex | Educación, información y orientación.
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase-config.js"></script>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

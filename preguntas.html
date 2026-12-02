@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Preguntas frecuentes sobre educación sexual, prevención y bienestar juvenil en EDUSEX.">
+
+    <title>EDUSEX | Preguntas frecuentes</title>
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        :root {
+            --berenjena: #3F194D;
+            --morado: #68097E;
+            --magenta: #C91C7A;
+            --coral: #E8675C;
+            --fondo: #FFF7FC;
+            --blanco: #FFFFFF;
+            --texto: #34213B;
+            --secundario: #6B5870;
+            --borde: #EAD9ED;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* ENCABEZADO Y NAVEGACIÓN */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 25px;
+            background: var(--blanco);
+            box-shadow: 0 4px 14px rgba(63, 25, 77, 0.12);
+        }
+
+        .navbar .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--berenjena);
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .navbar .logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .marca-sex {
+            color: var(--magenta);
+        }
+
+        .enlace-espacio {
+            padding: 10px 18px;
+            border-radius: 9px;
+            background: var(--berenjena);
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .enlace-espacio:hover {
+            background: var(--magenta);
+            transform: translateY(-2px);
+        }
+
+        /* ENCABEZADO DE PÁGINA */
+
+        .encabezado-pagina {
+            padding: 55px 20px;
+            text-align: center;
+            color: var(--blanco);
+            background: linear-gradient(135deg, var(--berenjena), var(--morado), var(--magenta));
+        }
+
+        .encabezado-pagina h1 {
+            margin: 0 0 12px;
+            font-size: clamp(28px, 5vw, 42px);
+        }
+
+        .encabezado-pagina p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* CONTENIDO */
+
+        .contenido {
+            width: min(1000px, 92%);
+            margin: 35px auto 50px;
+        }
+
+        .faq-contenedor {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .faq-imagen {
+            display: block;
+            width: 100%;
+            max-width: 700px;
+            max-height: 350px;
+            margin: 0 auto 28px;
+            object-fit: cover;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(63, 25, 77, 0.08);
+        }
+
+        .faq-introduccion {
+            margin-bottom: 28px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .faq-introduccion h2 {
+            color: var(--berenjena);
+            font-size: 27px;
+        }
+
+        .faq-introduccion p {
+            color: var(--secundario);
+        }
+
+        /* PREGUNTAS FRECUENTES */
+
+        .faq-item {
+            margin-bottom: 14px;
+            overflow: hidden;
+            border: 1px solid var(--borde);
+            border-radius: 13px;
+            background: var(--blanco);
+            box-shadow: 0 4px 12px rgba(63, 25, 77, 0.06);
+        }
+
+        .faq-pregunta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            background: #F0DFF5;
+            color: var(--berenjena);
+            text-align: left;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .faq-pregunta:hover {
+            background: #E6C9EF;
+        }
+
+        .faq-pregunta:focus-visible {
+            outline: 3px solid var(--magenta);
+            outline-offset: -3px;
+        }
+
+        .faq-pregunta .flecha {
+            flex-shrink: 0;
+            color: var(--magenta);
+            font-size: 21px;
+            transition: transform 0.25s;
+        }
+
+        .faq-pregunta[aria-expanded="true"] .flecha {
+            transform: rotate(180deg);
+        }
+
+        .faq-respuesta {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease;
+        }
+
+        .faq-respuesta-interior {
+            overflow: hidden;
+        }
+
+        .faq-respuesta.abierta {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-respuesta p {
+            margin: 0;
+            padding: 0 18px;
+            color: var(--secundario);
+            line-height: 1.8;
+            transition: padding 0.3s ease;
+        }
+
+        .faq-respuesta.abierta p {
+            padding: 17px 18px 20px;
+        }
+
+        /* ORIENTACIÓN ADICIONAL */
+
+        .faq-ayuda {
+            margin-top: 30px;
+            padding: 25px;
+            border-left: 5px solid var(--magenta);
+            border-radius: 12px;
+            background: var(--blanco);
+            box-shadow: 0 4px 14px rgba(63, 25, 77, 0.07);
+            line-height: 1.8;
+        }
+
+        .faq-ayuda h2 {
+            margin-top: 0;
+            color: var(--berenjena);
+        }
+
+        .faq-ayuda p {
+            margin-bottom: 0;
+            color: var(--secundario);
+        }
+
+        /* BOTÓN DE REGRESO */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 9px;
+            background: var(--berenjena);
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: var(--magenta);
+        }
+
+        .boton-regreso {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            text-align: center;
+        }
+
+        /* PIE DE PÁGINA */
+
+        .footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-top: 50px;
+            padding: 28px 15px;
+            background: var(--berenjena);
+            color: var(--blanco);
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: block;
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 8px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .footer p {
+            margin: 4px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* MENSAJE DE ERROR */
+
+        .mensaje-error {
+            width: min(600px, 90%);
+            margin: 50px auto;
+            padding: 25px;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            background: var(--blanco);
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(63, 25, 77, 0.08);
+        }
+
+        .mensaje-error h2 {
+            color: var(--berenjena);
+        }
+
+        .mensaje-error p {
+            color: var(--secundario);
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVO */
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 10px 15px;
+            }
+
+            .navbar .logo {
+                font-size: 19px;
+            }
+
+            .navbar .logo img {
+                width: 42px;
+                height: 42px;
+            }
+
+            .enlace-espacio {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            .encabezado-pagina {
+                padding: 40px 18px;
+            }
+
+            .contenido {
+                width: 94%;
+                margin-top: 22px;
+            }
+
+            .faq-introduccion h2 {
+                font-size: 23px;
+            }
+
+            .faq-pregunta {
+                padding: 15px;
+                font-size: 14px;
+            }
+
+            .faq-respuesta.abierta p {
+                padding: 15px;
+            }
+
+            .faq-ayuda {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .navbar .logo {
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <nav class="navbar" aria-label="Encabezado de EDUSEX">
+
+        <a href="user-panel.html" class="logo">
+            <img src="logo.jpeg" alt="Logotipo de EDUSEX">
+            <span>EDU<span class="marca-sex">SEX</span></span>
+        </a>
+
+        <a href="user-panel.html" class="enlace-espacio">
+            Mi espacio
+        </a>
+
+    </nav>
+
+    <!-- ENCABEZADO DE PÁGINA -->
+    <header class="encabezado-pagina">
+        <h1>Preguntas frecuentes</h1>
+        <p>Resolvemos tus dudas con información clara y confiable.</p>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="contenido">
+
+        <section class="faq-contenedor">
+
+            <img
+                class="faq-imagen"
+                src="faq.jpeg"
+                alt="Imagen educativa de preguntas frecuentes"
+                loading="lazy"
+            >
+
+            <div class="faq-introduccion">
+                <h2>¿Tienes alguna duda? 💜</h2>
+                <p>
+                    Selecciona una pregunta para desplegar su respuesta.
+                    Puedes abrir y cerrar las preguntas cuando lo necesites.
+                </p>
+            </div>
+
+            <article class="faq-item">
+                <button class="faq-pregunta"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="respuesta1">
+                    ¿Por qué es importante la educación sexual?
+                    <span class="flecha" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="faq-respuesta" id="respuesta1">
+                    <div class="faq-respuesta-interior">
+                        <p>
+                            La educación sexual ayuda a comprender los cambios
+                            del cuerpo, conocer los derechos, reconocer los límites
+                            personales y aprender a prevenir embarazos no planeados
+                            e infecciones de transmisión sexual. También promueve
+                            relaciones respetuosas y decisiones informadas, libres
+                            de presión y violencia.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="faq-item">
+                <button class="faq-pregunta"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="respuesta2">
+                    ¿Todos los métodos anticonceptivos son iguales?
+                    <span class="flecha" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="faq-respuesta" id="respuesta2">
+                    <div class="faq-respuesta-interior">
+                        <p>
+                            No. Existen métodos de barrera, hormonales y dispositivos
+                            de larga duración, entre otros. Cambian en su eficacia,
+                            forma de uso y posibles efectos secundarios. Un
+                            profesional de salud puede explicar sus diferencias
+                            y ayudarte a conocer las opciones adecuadas para ti.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="faq-item">
+                <button class="faq-pregunta"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="respuesta3">
+                    ¿Los métodos anticonceptivos protegen contra las ITS?
+                    <span class="flecha" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="faq-respuesta" id="respuesta3">
+                    <div class="faq-respuesta-interior">
+                        <p>
+                            No todos. El condón externo o interno ayuda a reducir
+                            el riesgo de muchas infecciones de transmisión sexual
+                            cuando se utiliza correctamente. Las pastillas, los
+                            implantes, las inyecciones y otros métodos que previenen
+                            el embarazo no protegen contra las ITS.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="faq-item">
+                <button class="faq-pregunta"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="respuesta4">
+                    ¿Dónde puedo resolver dudas personales?
+                    <span class="flecha" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="faq-respuesta" id="respuesta4">
+                    <div class="faq-respuesta-interior">
+                        <p>
+                            Puedes acudir a un centro de salud y solicitar
+                            orientación a personal capacitado. También puedes
+                            consultar la sección de Centros de apoyo de EDUSEX.
+                            Si te preocupa tu privacidad, pregunta cómo se protege
+                            tu información y qué servicios están disponibles
+                            para adolescentes.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="faq-item">
+                <button class="faq-pregunta"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="respuesta5">
+                    ¿Qué hago si siento presión para tomar una decisión?
+                    <span class="flecha" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="faq-respuesta" id="respuesta5">
+                    <div class="faq-respuesta-interior">
+                        <p>
+                            Tienes derecho a establecer límites y decir que no.
+                            Nadie debe obligarte, amenazarte o hacerte sentir
+                            culpable por tus decisiones. Busca apoyo de una
+                            persona adulta de confianza, un orientador escolar
+                            o un profesional de salud si no respetan tus límites.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="faq-item">
+                <button class="faq-pregunta"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="respuesta6">
+                    ¿Qué son las infecciones de transmisión sexual?
+                    <span class="flecha" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="faq-respuesta" id="respuesta6">
+                    <div class="faq-respuesta-interior">
+                        <p>
+                            Son infecciones que pueden transmitirse principalmente
+                            por contacto sexual. Algunas pueden no presentar
+                            síntomas, por lo que una persona podría tener una
+                            infección sin saberlo. El uso del condón, las pruebas
+                            cuando están indicadas y la atención sanitaria ayudan
+                            a prevenir riesgos y detectar infecciones.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="faq-item">
+                <button class="faq-pregunta"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="respuesta7">
+                    ¿Qué es el consentimiento?
+                    <span class="flecha" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="faq-respuesta" id="respuesta7">
+                    <div class="faq-respuesta-interior">
+                        <p>
+                            Es un acuerdo libre, claro e informado. Debe darse
+                            sin presión, miedo ni manipulación y puede retirarse
+                            en cualquier momento. Guardar silencio o sentir miedo
+                            no significa aceptar. Respetar el consentimiento
+                            significa escuchar y respetar los límites de todas
+                            las personas involucradas.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="faq-item">
+                <button class="faq-pregunta"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="respuesta8">
+                    ¿Qué hago si creo que puedo estar embarazada?
+                    <span class="flecha" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="faq-respuesta" id="respuesta8">
+                    <div class="faq-respuesta-interior">
+                        <p>
+                            Una prueba de embarazo puede ayudarte a aclarar la
+                            situación. Muchas pruebas son más confiables desde
+                            el primer día de retraso menstrual; sigue las
+                            instrucciones del producto. También puedes acudir
+                            a un centro de salud para recibir orientación
+                            y conocer los siguientes pasos.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="faq-item">
+                <button class="faq-pregunta"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="respuesta9">
+                    ¿La pastilla de emergencia es lo mismo que un método habitual?
+                    <span class="flecha" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="faq-respuesta" id="respuesta9">
+                    <div class="faq-respuesta-interior">
+                        <p>
+                            No. La anticoncepción de emergencia se utiliza después
+                            de una relación sexual sin protección o cuando falla
+                            un método. Funciona mejor cuanto antes se utiliza,
+                            según el tipo disponible. No protege contra las ITS
+                            ni sustituye un método anticonceptivo habitual.
+                            Solicita orientación en un centro de salud o farmacia.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="faq-item">
+                <button class="faq-pregunta"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="respuesta10">
+                    ¿Es normal sentir vergüenza al preguntar sobre estos temas?
+                    <span class="flecha" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="faq-respuesta" id="respuesta10">
+                    <div class="faq-respuesta-interior">
+                        <p>
+                            Sí, es común sentir vergüenza o nervios al hablar
+                            sobre salud sexual. Puedes escribir tus preguntas
+                            antes de una consulta o pedir hablar en privado con
+                            personal de salud. Informarte es parte del autocuidado
+                            y mereces recibir respuestas respetuosas, sin burlas
+                            ni juicios.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- AYUDA ADICIONAL -->
+            <section class="faq-ayuda">
+                <h2>¿Necesitas más orientación? 💗</h2>
+
+                <p>
+                    EDUSEX ofrece información educativa general. Si tienes
+                    una duda personal, síntomas, preocupación por una posible
+                    infección o necesitas atención, acude a un profesional
+                    de salud. Recuerda que mereces recibir orientación
+                    respetuosa, confidencial y sin prejuicios.
+                </p>
+            </section>
+
+        </section>
+
+        <a class="btn boton-regreso" href="user-panel.html">
+            Volver a mi espacio
+        </a>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+
+        <img
+            src="logo.jpeg"
+            alt="Logotipo de EDUSEX"
+            class="footer-logo"
+            loading="lazy"
+        >
+
+        <p><strong>EDUSEX</strong> | Información para decidir con responsabilidad.</p>
+        <p>Proyecto educativo del CECyTEM Villa Victoria.</p>
+        <p>La información de esta página es educativa y no sustituye una consulta médica.</p>
+
+    </footer>
+
+    <!-- FUNCIONALIDAD DE PREGUNTAS -->
+    <script>
+        const preguntas = document.querySelectorAll(".faq-pregunta");
+
+        preguntas.forEach(function(pregunta) {
+            pregunta.addEventListener("click", function() {
+
+                const idRespuesta = pregunta.getAttribute("aria-controls");
+                const respuesta = document.getElementById(idRespuesta);
+
+                const estabaAbierta =
+                    pregunta.getAttribute("aria-expanded") === "true";
+
+                // Cerrar todas las respuestas.
+                preguntas.forEach(function(otraPregunta) {
+                    const otroId = otraPregunta.getAttribute("aria-controls");
+                    const otraRespuesta = document.getElementById(otroId);
+
+                    otraPregunta.setAttribute("aria-expanded", "false");
+                    otraRespuesta.classList.remove("abierta");
+                });
+
+                // Abrir la pregunta seleccionada.
+                if (!estabaAbierta) {
+                    pregunta.setAttribute("aria-expanded", "true");
+                    respuesta.classList.add("abierta");
+                }
+            });
+        });
+    </script>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <!-- VERIFICACIÓN DE SESIÓN Y ROL -->
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            const supabaseClient = window.edusexSupabase;
+
+            if (!supabaseClient) {
+                window.location.replace("user-login.html");
+                return;
+            }
+
+            try {
+                const {
+                    data: { session },
+                    error: sessionError
+                } = await supabaseClient.auth.getSession();
+
+                if (sessionError || !session) {
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+                const { data: perfil, error: perfilError } = await supabaseClient
+                    .from("profiles")
+                    .select("role")
+                    .eq("id", session.user.id)
+                    .single();
+
+                if (perfilError || !perfil) {
+                    console.error("No se pudo verificar el perfil:", perfilError);
+
+                    document.body.innerHTML = `
+                        <main class="mensaje-error">
+                            <h2>No pudimos verificar tu perfil</h2>
+                            <p>
+                                Tu sesión sigue activa, pero no fue posible
+                                consultar tus permisos. Intenta nuevamente
+                                más tarde.
+                            </p>
+                            <a class="btn" href="user-panel.html">
+                                Volver a mi espacio
+                            </a>
+                        </main>
+                    `;
+                    return;
+                }
+
+                if (perfil.role === "admin") {
+                    window.location.replace("admin.html");
+                    return;
+                }
+
+                if (perfil.role !== "user") {
+                    await supabaseClient.auth.signOut();
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+            } catch (error) {
+                console.error("Error al verificar el acceso:", error);
+
+                document.body.innerHTML = `
+                    <main class="mensaje-error">
+                        <h2>Error de conexión</h2>
+                        <p>
+                            No fue posible verificar tu sesión.
+                            Comprueba tu conexión e inténtalo nuevamente.
+                        </p>
+                        <a class="btn" href="user-login.html">
+                            Volver al inicio de sesión
+                        </a>
+                    </main>
+                `;
+            }
+
+        });
+    </script>
+
+</body>
+</html>

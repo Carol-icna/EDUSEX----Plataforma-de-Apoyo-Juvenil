@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar directorio | EDUSEX</title>
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        :root {
+            --berenjena: #3F194D;
+            --morado: #68097E;
+            --magenta: #C91C7A;
+            --coral: #E8675C;
+            --ambar: #FFCA06;
+            --fondo: #FFF7FC;
+            --texto: #34213B;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-header {
+            background: var(--berenjena);
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--ambar);
+        }
+
+        .brand h2 {
+            margin: 0;
+        }
+
+        .admin-header a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .admin-header button,
+        .btn {
+            border: none;
+            border-radius: 9px;
+            padding: 11px 17px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .admin-header button {
+            background: var(--coral);
+            color: white;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 35px auto;
+        }
+
+        .page-title {
+            color: var(--berenjena);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #725D78;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 18px rgba(63, 25, 77, .08);
+        }
+
+        .panel h2 {
+            color: var(--morado);
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-weight: bold;
+            color: var(--berenjena);
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #DCCBDD;
+            border-radius: 8px;
+            font: inherit;
+            background: #FFFCFF;
+        }
+
+        .field textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            outline: 2px solid var(--magenta);
+            border-color: transparent;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: var(--morado);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #EEE5F0;
+            color: var(--berenjena);
+        }
+
+        .btn-edit {
+            background: var(--ambar);
+            color: var(--berenjena);
+        }
+
+        .btn-delete {
+            background: #FCE4E3;
+            color: #A52626;
+        }
+
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .institution-card {
+            background: white;
+            border: 1px solid #EBDDEC;
+            border-radius: 13px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(63, 25, 77, .06);
+            overflow-wrap: anywhere;
+        }
+
+        .institution-card h3 {
+            color: var(--morado);
+            margin-top: 0;
+        }
+
+        .institution-card p {
+            line-height: 1.5;
+        }
+
+        .institution-card a {
+            color: var(--magenta);
+            overflow-wrap: anywhere;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .status-message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .status-message.error {
+            display: block;
+            background: #FCE4E3;
+            color: #922B21;
+        }
+
+        .status-message.success {
+            display: block;
+            background: #E5F5E9;
+            color: #23643B;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #725D78;
+            padding: 25px;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .admin-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="admin-header">
+    <div class="brand">
+        <img src="logo.jpeg" alt="Logo EDUSEX">
+        <h2>EDUSEX | Administrador</h2>
+    </div>
+
+    <nav>
+        <a href="admin.html">Panel principal</a>
+        <button id="logoutButton" type="button">Cerrar sesión</button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <h1 class="page-title">Directorio de instituciones</h1>
+    <p class="subtitle">
+        Administra los centros de orientación y atención que aparecen en EDUSEX.
+    </p>
+
+    <section class="panel">
+        <h2 id="formTitle">Agregar institución</h2>
+
+        <div id="statusMessage" class="status-message" role="status"></div>
+
+        <form id="institutionForm">
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label for="institutionName">Nombre de la institución *</label>
+                    <input
+                        type="text"
+                        id="institutionName"
+                        maxlength="180"
+                        required
+                        placeholder="Nombre del centro o institución"
+                    >
+                </div>
+
+                <div class="field full">
+                    <label for="description">Descripción</label>
+                    <textarea
+                        id="description"
+                        placeholder="Describe los servicios que ofrece..."
+                    ></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Teléfono</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        maxlength="40"
+                        placeholder="Teléfono de contacto"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="email">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="email"
+                        maxlength="180"
+                        placeholder="correo@ejemplo.com"
+                    >
+                </div>
+
+                <div class="field full">
+                    <label for="address">Dirección</label>
+                    <input
+                        type="text"
+                        id="address"
+                        maxlength="300"
+                        placeholder="Dirección de la institución"
+                    >
+                </div>
+
+                <div class="field full">
+                    <label for="website">Sitio web</label>
+                    <input
+                        type="url"
+                        id="website"
+                        maxlength="500"
+                        placeholder="https://ejemplo.com"
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" id="saveButton" type="submit">
+                    Guardar institución
+                </button>
+
+                <button class="btn btn-secondary" id="cancelButton" type="button" hidden>
+                    Cancelar edición
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Instituciones registradas</h2>
+        <p id="recordCount">Cargando directorio...</p>
+        <div id="directoryList" class="directory-grid"></div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="admin-directorio.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce los métodos anticonceptivos y las opciones de prevención en EDUSEX.">
+    <meta name="theme-color" content="#3F194D">
+
+    <title>EDUSEX | Métodos anticonceptivos</title>
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        :root {
+            --berenjena: #3F194D;
+            --morado: #68097E;
+            --magenta: #C91C7A;
+            --coral: #E8675C;
+            --fondo: #FFF7FC;
+            --blanco: #FFFFFF;
+            --texto: #34213B;
+            --secundario: #6B5870;
+            --borde: #EAD9ED;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* ENCABEZADO */
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 5%;
+            background: var(--blanco);
+            box-shadow: 0 4px 14px rgba(63, 25, 77, 0.12);
+        }
+
+        .navbar .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--berenjena);
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .navbar .logo img {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: var(--blanco);
+        }
+
+        .marca-sex {
+            color: var(--magenta);
+        }
+
+        .boton-espacio {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            background: var(--berenjena);
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .boton-espacio:hover {
+            background: var(--magenta);
+            transform: translateY(-2px);
+        }
+
+        /* ENCABEZADO DE PÁGINA */
+
+        .encabezado-pagina {
+            padding: 55px 20px;
+            text-align: center;
+            color: var(--blanco);
+            background: linear-gradient(
+                135deg,
+                var(--berenjena),
+                var(--morado),
+                var(--magenta)
+            );
+        }
+
+        .encabezado-pagina h1 {
+            margin: 0 0 12px;
+            font-size: clamp(28px, 5vw, 42px);
+        }
+
+        .encabezado-pagina p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #F8EAF8;
+        }
+
+        /* CONTENIDO */
+
+        .contenido {
+            width: min(1100px, 92%);
+            margin: 35px auto 50px;
+        }
+
+        .aviso {
+            margin-bottom: 28px;
+            padding: 20px;
+            border-left: 5px solid var(--coral);
+            border-radius: 12px;
+            background: var(--blanco);
+            color: var(--texto);
+            box-shadow: 0 4px 14px rgba(63, 25, 77, 0.07);
+            line-height: 1.7;
+        }
+
+        /* TARJETAS */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .tarjeta {
+            overflow: hidden;
+            border: 1px solid var(--borde);
+            border-radius: 17px;
+            background: var(--blanco);
+            box-shadow: 0 5px 18px rgba(63, 25, 77, 0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(63, 25, 77, 0.14);
+        }
+
+        .tarjeta .imagen-tarjeta {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            padding: 12px;
+            background: #FCF5FD;
+            cursor: zoom-in;
+            transition: transform 0.25s;
+        }
+
+        .tarjeta .imagen-tarjeta:hover {
+            transform: scale(1.03);
+        }
+
+        .tarjeta-contenido {
+            padding: 20px;
+        }
+
+        .tarjeta-contenido h3 {
+            margin: 0 0 12px;
+            color: var(--morado);
+            font-size: 20px;
+        }
+
+        .tarjeta-contenido p {
+            margin: 0;
+            color: var(--secundario);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* BLOQUE DE ORIENTACIÓN */
+
+        .bloque {
+            margin-top: 35px;
+            padding: 28px;
+            border: 1px solid var(--borde);
+            border-radius: 17px;
+            background: var(--blanco);
+            box-shadow: 0 5px 18px rgba(63, 25, 77, 0.07);
+        }
+
+        .bloque h2 {
+            margin-top: 0;
+            color: var(--berenjena);
+        }
+
+        .bloque p {
+            color: var(--secundario);
+            line-height: 1.7;
+        }
+
+        /* BOTÓN DE REGRESO */
+
+        .boton-regreso {
+            display: flex;
+            width: fit-content;
+            margin: 30px auto 0;
+            padding: 12px 22px;
+            border-radius: 25px;
+            background: var(--berenjena);
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .boton-regreso:hover {
+            background: var(--magenta);
+            transform: translateY(-2px);
+        }
+
+        /* VISOR DE IMÁGENES */
+
+        .visor-imagen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: rgba(25, 10, 30, 0.90);
+        }
+
+        .visor-imagen.activo {
+            display: flex;
+        }
+
+        .visor-contenido {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .visor-contenido img {
+            display: block;
+            max-width: 95%;
+            max-height: 88vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .visor-cerrar {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: var(--magenta);
+            color: var(--blanco);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .visor-cerrar:hover {
+            background: var(--berenjena);
+        }
+
+        .visor-ayuda {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            color: var(--blanco);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* PIE DE PÁGINA */
+
+        .footer {
+            margin-top: 50px;
+            padding: 28px 15px;
+            background: var(--berenjena);
+            color: var(--blanco);
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: block;
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 12px;
+            padding: 4px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: var(--blanco);
+        }
+
+        .footer p {
+            margin: 7px 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* MENSAJES DE ERROR */
+
+        .mensaje-error {
+            width: min(600px, 90%);
+            margin: 50px auto;
+            padding: 25px;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            background: var(--blanco);
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(63, 25, 77, 0.08);
+        }
+
+        .mensaje-error h2 {
+            color: var(--berenjena);
+        }
+
+        .mensaje-error p {
+            color: var(--secundario);
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            .navbar {
+                justify-content: center;
+                gap: 12px;
+                padding: 12px;
+            }
+
+            .navbar .logo {
+                justify-content: center;
+            }
+
+            .encabezado-pagina {
+                padding: 40px 18px;
+            }
+
+            .encabezado-pagina p {
+                font-size: 14px;
+            }
+
+            .contenido {
+                width: 94%;
+                margin-top: 22px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .bloque {
+                padding: 21px;
+            }
+
+            .visor-imagen {
+                padding: 12px;
+            }
+
+            .visor-contenido img {
+                max-width: 100%;
+                max-height: 82vh;
+            }
+
+            .visor-cerrar {
+                top: 5px;
+                right: 5px;
+            }
+
+            .visor-ayuda {
+                bottom: 5px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO SIMPLE -->
+    <nav class="navbar" aria-label="Navegación de regreso">
+
+        <a href="user-panel.html" class="logo">
+            <img src="logo.jpeg" alt="Logotipo de EDUSEX">
+            <span>EDU<span class="marca-sex">SEX</span></span>
+        </a>
+
+        <a href="user-panel.html" class="boton-espacio">
+            ← Mi espacio
+        </a>
+
+    </nav>
+
+    <!-- TÍTULO -->
+    <header class="encabezado-pagina">
+        <h1>Métodos anticonceptivos</h1>
+        <p>Conoce las opciones y busca orientación profesional.</p>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+
+        <div class="aviso">
+            Los métodos tienen características, niveles de eficacia y requisitos
+            diferentes. Un profesional de salud puede ayudarte a elegir una opción
+            adecuada. El preservativo también ayuda a reducir el riesgo de muchas
+            infecciones de transmisión sexual.
+        </div>
+
+        <div class="grid">
+
+            <article class="tarjeta">
+                <img class="imagen-tarjeta"
+                    src="condon.jpeg"
+                    alt="Imagen educativa sobre el preservativo"
+                    loading="lazy"
+                    tabindex="0">
+
+                <div class="tarjeta-contenido">
+                    <h3>Preservativo o condón</h3>
+                    <p>
+                        Es un método de barrera. Utilizado correctamente,
+                        ayuda a prevenir embarazos y reduce el riesgo de muchas
+                        infecciones de transmisión sexual.
+                    </p>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <img class="imagen-tarjeta"
+                    src="pastillita.jpeg"
+                    alt="Imagen educativa sobre anticonceptivos orales"
+                    loading="lazy"
+                    tabindex="0">
+
+                <div class="tarjeta-contenido">
+                    <h3>Pastillas anticonceptivas</h3>
+                    <p>
+                        Son medicamentos hormonales que ayudan a prevenir el
+                        embarazo. Requieren uso adecuado y orientación sanitaria.
+                        No protegen contra las infecciones de transmisión sexual.
+                    </p>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <img class="imagen-tarjeta"
+                    src="implante.jpeg"
+                    alt="Imagen educativa sobre el implante"
+                    loading="lazy"
+                    tabindex="0">
+
+                <div class="tarjeta-contenido">
+                    <h3>Implante subdérmico</h3>
+                    <p>
+                        Es un método hormonal de larga duración que coloca
+                        personal capacitado debajo de la piel del brazo.
+                        No protege contra las infecciones de transmisión sexual.
+                    </p>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <img class="imagen-tarjeta"
+                    src="diu.jpeg"
+                    alt="Imagen educativa sobre el dispositivo intrauterino"
+                    loading="lazy"
+                    tabindex="0">
+
+                <div class="tarjeta-contenido">
+                    <h3>Dispositivo intrauterino (DIU)</h3>
+                    <p>
+                        Es un método de larga duración que coloca personal
+                        de salud capacitado. Existen diferentes tipos.
+                        No protege contra las infecciones de transmisión sexual.
+                    </p>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <img class="imagen-tarjeta"
+                    src="inyeccion.jpeg"
+                    alt="Imagen educativa sobre anticoncepción inyectable"
+                    loading="lazy"
+                    tabindex="0">
+
+                <div class="tarjeta-contenido">
+                    <h3>Inyección anticonceptiva</h3>
+                    <p>
+                        Es un método hormonal que se administra según el
+                        intervalo correspondiente a cada presentación.
+                        Necesita orientación profesional.
+                    </p>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <img class="imagen-tarjeta"
+                    src="pastilla.jpeg"
+                    alt="Imagen educativa sobre anticoncepción de emergencia"
+                    loading="lazy"
+                    tabindex="0">
+
+                <div class="tarjeta-contenido">
+                    <h3>Anticoncepción de emergencia</h3>
+                    <p>
+                        Puede reducir la posibilidad de embarazo después de una
+                        relación sexual sin protección o de una falla del método.
+                        Debe utilizarse cuanto antes según las indicaciones
+                        del producto y de personal de salud.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+        <section class="bloque">
+            <h2>¿Dónde recibir orientación?</h2>
+
+            <p>
+                Acude a un centro de salud para recibir información confidencial
+                conforme a los servicios y normas aplicables, conocer las opciones
+                disponibles y resolver tus dudas.
+            </p>
+        </section>
+
+        <!-- REGRESO A MI ESPACIO -->
+        <a class="boton-regreso" href="user-panel.html">
+            ← Volver a mi espacio
+        </a>
+
+    </main>
+
+    <!-- VISOR DE IMÁGENES -->
+    <div
+        class="visor-imagen"
+        id="visorImagen"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Vista ampliada de la imagen"
+        aria-hidden="true">
+
+        <div class="visor-contenido">
+
+            <button
+                class="visor-cerrar"
+                id="cerrarVisor"
+                type="button"
+                aria-label="Cerrar imagen">
+                &times;
+            </button>
+
+            <img id="imagenAmpliada" src="" alt="">
+
+            <p class="visor-ayuda">
+                Haz clic fuera de la imagen o presiona Esc para cerrar.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+
+        <img
+            class="footer-logo"
+            src="logo.jpeg"
+            alt="Logotipo de EDUSEX">
+
+        <p><strong>EDUSEX</strong> | Infórmate y cuida tu bienestar.</p>
+        <p>Proyecto educativo del CECyTEM Villa Victoria.</p>
+        <p>© 2026 EDUSEX. Todos los derechos reservados.</p>
+
+    </footer>
+
+    <!-- VISOR INTERACTIVO -->
+    <script>
+        const visor = document.getElementById("visorImagen");
+        const imagenAmpliada = document.getElementById("imagenAmpliada");
+        const botonCerrar = document.getElementById("cerrarVisor");
+        const imagenes = document.querySelectorAll(".tarjeta .imagen-tarjeta");
+
+        let elementoAnterior = null;
+
+        function abrirVisor(imagen) {
+            elementoAnterior = imagen;
+            imagenAmpliada.src = imagen.src;
+            imagenAmpliada.alt = imagen.alt;
+
+            visor.classList.add("activo");
+            visor.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+
+            botonCerrar.focus();
+        }
+
+        function cerrarVisor() {
+            visor.classList.remove("activo");
+            visor.setAttribute("aria-hidden", "true");
+            imagenAmpliada.src = "";
+            document.body.style.overflow = "";
+
+            if (elementoAnterior) {
+                elementoAnterior.focus();
+                elementoAnterior = null;
+            }
+        }
+
+        imagenes.forEach(function(imagen) {
+            imagen.addEventListener("click", function() {
+                abrirVisor(imagen);
+            });
+
+            imagen.addEventListener("keydown", function(evento) {
+                if (evento.key === "Enter" || evento.key === " ") {
+                    evento.preventDefault();
+                    abrirVisor(imagen);
+                }
+            });
+        });
+
+        botonCerrar.addEventListener("click", cerrarVisor);
+
+        visor.addEventListener("click", function(evento) {
+            if (evento.target === visor) {
+                cerrarVisor();
+            }
+        });
+
+        document.addEventListener("keydown", function(evento) {
+            if (
+                evento.key === "Escape" &&
+                visor.classList.contains("activo")
+            ) {
+                cerrarVisor();
+            }
+        });
+    </script>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <!-- VERIFICACIÓN DE SESIÓN Y PERMISOS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const supabaseClient = window.edusexSupabase;
+
+            if (!supabaseClient) {
+                window.location.replace("user-login.html");
+                return;
+            }
+
+            try {
+                const {
+                    data: { session },
+                    error
+                } = await supabaseClient.auth.getSession();
+
+                if (error || !session) {
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+                const {
+                    data: perfil,
+                    error: perfilError
+                } = await supabaseClient
+                    .from("profiles")
+                    .select("role")
+                    .eq("id", session.user.id)
+                    .single();
+
+                if (perfilError || !perfil) {
+                    console.error(
+                        "Error al consultar el perfil:",
+                        perfilError
+                    );
+
+                    document.body.innerHTML = `
+                        <main class="mensaje-error">
+                            <h2>No pudimos verificar tu perfil</h2>
+                            <p>
+                                Tu sesión sigue activa, pero no fue posible
+                                consultar tus permisos. Intenta nuevamente
+                                más tarde.
+                            </p>
+                            <a class="boton-espacio" href="user-panel.html">
+                                Volver a mi espacio
+                            </a>
+                        </main>
+                    `;
+                    return;
+                }
+
+                if (perfil.role === "admin") {
+                    window.location.replace("admin.html");
+                    return;
+                }
+
+                if (perfil.role !== "user") {
+                    await supabaseClient.auth.signOut();
+                    window.location.replace("user-login.html");
+                }
+
+            } catch (error) {
+                console.error("Error al verificar la sesión:", error);
+
+                document.body.innerHTML = `
+                    <main class="mensaje-error">
+                        <h2>Error de conexión</h2>
+                        <p>
+                            No fue posible verificar tu sesión.
+                            Comprueba tu conexión e inténtalo nuevamente.
+                        </p>
+                        <a class="boton-espacio" href="user-login.html">
+                            Volver al inicio de sesión
+                        </a>
+                    </main>
+                `;
+            }
+        });
+    </script>
+
+</body>
+</html>

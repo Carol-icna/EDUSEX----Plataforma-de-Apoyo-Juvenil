@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Encuentra centros de salud, hospitales e instituciones de orientación en EDUSEX.">
+    <meta name="theme-color" content="#3F194D">
+
+    <title>EDUSEX | Centros de consulta</title>
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        :root {
+            --berenjena: #3F194D;
+            --morado: #68097E;
+            --magenta: #C91C7A;
+            --coral: #E8675C;
+            --fondo: #FFF7FC;
+            --blanco: #FFFFFF;
+            --texto: #34213B;
+            --secundario: #6B5870;
+            --borde: #EAD9ED;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* ENCABEZADO */
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 5%;
+            background: var(--blanco);
+            box-shadow: 0 4px 14px rgba(63, 25, 77, 0.12);
+        }
+
+        .marca-edusex {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            flex-shrink: 0;
+            color: var(--berenjena);
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .marca-edusex img {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: var(--blanco);
+        }
+
+        .marca-acento {
+            color: var(--magenta);
+        }
+
+        .boton-espacio {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            background: var(--berenjena);
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .boton-espacio:hover {
+            background: var(--magenta);
+            transform: translateY(-2px);
+        }
+
+        /* ENCABEZADO DE PÁGINA */
+
+        .encabezado-pagina {
+            padding: 55px 20px;
+            text-align: center;
+            color: var(--blanco);
+            background: linear-gradient(
+                135deg,
+                var(--berenjena),
+                var(--morado),
+                var(--magenta)
+            );
+        }
+
+        .encabezado-pagina h1 {
+            margin: 0 0 12px;
+            font-size: clamp(28px, 5vw, 42px);
+        }
+
+        .encabezado-pagina p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #F8EAF8;
+        }
+
+        /* CONTENIDO */
+
+        .ubicacion-contenedor {
+            width: min(1100px, 92%);
+            margin: 35px auto 50px;
+        }
+
+        .bloque,
+        .directorio-dinamico {
+            margin-bottom: 25px;
+            padding: 27px;
+            border: 1px solid var(--borde);
+            border-radius: 17px;
+            background: var(--blanco);
+            box-shadow: 0 5px 18px rgba(63, 25, 77, 0.07);
+        }
+
+        .bloque h2,
+        .directorio-dinamico h2 {
+            margin-top: 0;
+            color: var(--berenjena);
+        }
+
+        .bloque p,
+        .directorio-intro {
+            color: var(--secundario);
+            line-height: 1.7;
+        }
+
+        /* MAPA */
+
+        .ubicacion-mapa {
+            display: block;
+            width: 100%;
+            height: 390px;
+            margin-top: 20px;
+            border: 1px solid var(--borde);
+            border-radius: 13px;
+        }
+
+        /* BOTONES */
+
+        .ubicacion-boton,
+        .btn-regresar-edusex {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 12px 19px;
+            border-radius: 9px;
+            background: var(--berenjena);
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .ubicacion-boton:hover,
+        .btn-regresar-edusex:hover {
+            transform: translateY(-2px);
+            background: var(--magenta);
+        }
+
+        /* DIRECTORIO */
+
+        .directorio-intro {
+            margin-bottom: 18px;
+        }
+
+        .directorio-estado {
+            margin: 15px 0;
+            padding: 13px 16px;
+            border-left: 4px solid var(--magenta);
+            border-radius: 8px;
+            background: #FCF3FC;
+            color: var(--berenjena);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .directorio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .directorio-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 20px;
+            border: 1px solid var(--borde);
+            border-radius: 13px;
+            background: #FFFAFF;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .directorio-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(63, 25, 77, 0.10);
+        }
+
+        .directorio-card h3 {
+            margin: 0;
+            color: var(--morado);
+            font-size: 18px;
+            line-height: 1.4;
+        }
+
+        .directorio-card p {
+            margin: 0;
+            color: var(--secundario);
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .directorio-card a {
+            color: var(--magenta);
+            font-weight: 700;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .directorio-card a:hover {
+            text-decoration: underline;
+        }
+
+        .directorio-vacio {
+            color: var(--secundario);
+            line-height: 1.6;
+        }
+
+        /* TARJETAS DE SERVICIOS */
+
+        .ubicacion-tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .ubicacion-tarjeta {
+            padding: 23px;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            background: var(--blanco);
+            box-shadow: 0 5px 15px rgba(63, 25, 77, 0.07);
+            transition: transform 0.2s;
+        }
+
+        .ubicacion-tarjeta:hover {
+            transform: translateY(-4px);
+        }
+
+        .ubicacion-tarjeta h3 {
+            margin-top: 0;
+            color: var(--morado);
+            font-size: 19px;
+        }
+
+        .ubicacion-tarjeta p {
+            min-height: 85px;
+            color: var(--secundario);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* AVISO */
+
+        .ubicacion-aviso {
+            margin-top: 25px;
+            padding: 19px;
+            border-left: 5px solid var(--coral);
+            border-radius: 10px;
+            background: var(--blanco);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* REGRESO */
+
+        .regreso {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        /* PIE DE PÁGINA */
+
+        .footer {
+            margin-top: 50px;
+            padding: 28px 15px;
+            background: var(--berenjena);
+            color: var(--blanco);
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: block;
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 12px;
+            padding: 4px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: var(--blanco);
+        }
+
+        .footer p {
+            margin: 7px 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* MENSAJES DE ERROR */
+
+        .mensaje-error {
+            width: min(600px, 90%);
+            margin: 50px auto;
+            padding: 25px;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            background: var(--blanco);
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(63, 25, 77, 0.08);
+        }
+
+        .mensaje-error h2 {
+            color: var(--berenjena);
+        }
+
+        .mensaje-error p {
+            color: var(--secundario);
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            .navbar {
+                justify-content: center;
+                flex-wrap: wrap;
+                padding: 12px;
+            }
+
+            .marca-edusex {
+                justify-content: center;
+            }
+
+            .marca-edusex img {
+                width: 42px;
+                height: 42px;
+            }
+
+            .encabezado-pagina {
+                padding: 40px 18px;
+            }
+
+            .encabezado-pagina p {
+                font-size: 14px;
+            }
+
+            .ubicacion-contenedor {
+                width: 94%;
+                margin-top: 22px;
+            }
+
+            .bloque,
+            .directorio-dinamico {
+                padding: 20px;
+            }
+
+            .ubicacion-mapa {
+                height: 300px;
+            }
+
+            .ubicacion-tarjetas,
+            .directorio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ubicacion-tarjeta p {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO SIMPLE -->
+    <nav class="navbar" aria-label="Navegación de regreso">
+
+        <a href="user-panel.html" class="marca-edusex">
+            <img src="logo.jpeg" alt="Logo de EDUSEX">
+            <span>EDU<span class="marca-acento">SEX</span></span>
+        </a>
+
+        <a href="user-panel.html" class="boton-espacio">
+            ← Mi espacio
+        </a>
+
+    </nav>
+
+    <!-- TÍTULO -->
+    <header class="encabezado-pagina">
+        <h1>Centros de consulta</h1>
+        <p>Encuentra orientación, atención médica y servicios de salud.</p>
+    </header>
+
+    <main class="ubicacion-contenedor">
+
+        <section class="bloque">
+            <h2>Encuentra orientación y atención médica</h2>
+            <p>
+                Puedes buscar centros de salud, hospitales y servicios de
+                planificación familiar para recibir orientación sobre salud
+                sexual y reproductiva. Es importante acudir a instituciones
+                confiables y consultar los servicios disponibles.
+            </p>
+        </section>
+
+        <section class="bloque">
+            <h2>Ubicación en Villa Victoria</h2>
+
+            <p>
+                Consulta el mapa para localizar establecimientos de salud
+                cercanos en Villa Victoria, Estado de México.
+            </p>
+
+            <iframe
+                class="ubicacion-mapa"
+                src="https://maps.google.com/maps?q=centros%20de%20salud%20Villa%20Victoria%20Estado%20de%20Mexico&output=embed"
+                title="Mapa de centros de salud en Villa Victoria"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+            </iframe>
+
+            <p>
+                <a class="ubicacion-boton"
+                   href="https://www.google.com/maps/search/centros+de+salud+Villa+Victoria+Estado+de+Mexico/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Abrir mapa completo
+                </a>
+            </p>
+        </section>
+
+        <!-- DIRECTORIO DINÁMICO -->
+        <section class="directorio-dinamico">
+
+            <h2>Directorio de instituciones</h2>
+
+            <p class="directorio-intro">
+                Consulta las instituciones y centros de atención registrados
+                por EDUSEX.
+            </p>
+
+            <div id="directorioEstado" class="directorio-estado" aria-live="polite">
+                Cargando instituciones...
+            </div>
+
+            <div id="directorioInstituciones" class="directorio-grid"></div>
+
+        </section>
+
+        <!-- SERVICIOS -->
+        <section class="ubicacion-tarjetas">
+
+            <article class="ubicacion-tarjeta">
+                <h3>Centros de salud</h3>
+
+                <p>
+                    Busca unidades médicas que puedan ofrecer orientación
+                    preventiva, planificación familiar y servicios para adolescentes.
+                </p>
+
+                <a class="ubicacion-boton"
+                   href="https://www.google.com/maps/search/centros+de+salud+Villa+Victoria+Estado+de+Mexico/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Buscar centros
+                </a>
+            </article>
+
+            <article class="ubicacion-tarjeta">
+                <h3>Hospitales</h3>
+
+                <p>
+                    Encuentra hospitales cercanos y verifica qué servicios,
+                    horarios y opciones de atención ofrecen.
+                </p>
+
+                <a class="ubicacion-boton"
+                   href="https://www.google.com/maps/search/hospitales+Villa+Victoria+Estado+de+Mexico/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Buscar hospitales
+                </a>
+            </article>
+
+            <article class="ubicacion-tarjeta">
+                <h3>Secretaría de Salud</h3>
+
+                <p>
+                    Consulta información institucional sobre salud y servicios
+                    de atención disponibles en México.
+                </p>
+
+                <a class="ubicacion-boton"
+                   href="https://www.gob.mx/salud"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Sitio oficial
+                </a>
+            </article>
+
+        </section>
+
+        <!-- AVISO -->
+        <div class="ubicacion-aviso">
+            <strong>Importante:</strong>
+            verifica la dirección, los horarios y los servicios antes de acudir.
+            Si existe una emergencia inmediata en México, llama al 911.
+        </div>
+
+        <!-- REGRESO A MI ESPACIO -->
+        <div class="regreso">
+            <a href="user-panel.html" class="btn-regresar-edusex">
+                ← Volver a mi espacio
+            </a>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+
+        <img
+            class="footer-logo"
+            src="logo.jpeg"
+            alt="Logotipo de EDUSEX">
+
+        <p><strong>EDUSEX</strong> | Infórmate y cuida tu bienestar.</p>
+        <p>Proyecto educativo del CECyTEM Villa Victoria.</p>
+        <p>© 2026 EDUSEX. Todos los derechos reservados.</p>
+
+    </footer>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            const supabaseClient = window.edusexSupabase;
+
+            if (!supabaseClient) {
+                window.location.replace("user-login.html");
+                return;
+            }
+
+            // VERIFICAR SESIÓN Y ROL
+
+            try {
+                const {
+                    data: { session },
+                    error: sessionError
+                } = await supabaseClient.auth.getSession();
+
+                if (sessionError || !session) {
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+                const {
+                    data: perfil,
+                    error: perfilError
+                } = await supabaseClient
+                    .from("profiles")
+                    .select("role")
+                    .eq("id", session.user.id)
+                    .single();
+
+                if (perfilError || !perfil) {
+                    console.error(
+                        "No se pudo verificar el perfil:",
+                        perfilError
+                    );
+
+                    document.body.innerHTML = `
+                        <main class="mensaje-error">
+                            <h2>No pudimos verificar tu perfil</h2>
+                            <p>
+                                Tu sesión sigue activa, pero no fue posible
+                                consultar tus permisos. Intenta nuevamente
+                                más tarde.
+                            </p>
+                            <a class="btn-regresar-edusex" href="user-panel.html">
+                                Volver a mi espacio
+                            </a>
+                        </main>
+                    `;
+                    return;
+                }
+
+                if (perfil.role === "admin") {
+                    window.location.replace("admin.html");
+                    return;
+                }
+
+                if (perfil.role !== "user") {
+                    await supabaseClient.auth.signOut();
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+            } catch (error) {
+                console.error("Error al verificar el acceso:", error);
+
+                document.body.innerHTML = `
+                    <main class="mensaje-error">
+                        <h2>Error de conexión</h2>
+                        <p>
+                            No fue posible verificar tu sesión.
+                            Comprueba tu conexión e inténtalo nuevamente.
+                        </p>
+                        <a class="btn-regresar-edusex" href="user-login.html">
+                            Volver al inicio de sesión
+                        </a>
+                    </main>
+                `;
+                return;
+            }
+
+            // ELEMENTOS DEL DIRECTORIO
+
+            const contenedor = document.getElementById("directorioInstituciones");
+            const estado = document.getElementById("directorioEstado");
+
+            function elemento(tag, texto) {
+                const el = document.createElement(tag);
+                el.textContent = texto;
+                return el;
+            }
+
+            function enlace(texto, url) {
+                const el = document.createElement("a");
+                el.textContent = texto;
+                el.href = url;
+                el.target = "_blank";
+                el.rel = "noopener noreferrer";
+                return el;
+            }
+
+            function validarSitioWeb(valor) {
+                if (!valor) return null;
+
+                try {
+                    const url = new URL(valor);
+
+                    if (!["https:", "http:"].includes(url.protocol)) {
+                        return null;
+                    }
+
+                    return url.href;
+
+                } catch {
+                    return null;
+                }
+            }
+
+            function mostrarInstitucion(institucion) {
+
+                const tarjeta = document.createElement("article");
+                tarjeta.className = "directorio-card";
+
+                tarjeta.appendChild(
+                    elemento(
+                        "h3",
+                        "🏥 " + (institucion.institution_name || "Institución")
+                    )
+                );
+
+                if (institucion.description) {
+                    tarjeta.appendChild(
+                        elemento("p", institucion.description)
+                    );
+                }
+
+                if (institucion.address) {
+                    tarjeta.appendChild(
+                        elemento("p", "📍 Dirección: " + institucion.address)
+                    );
+                }
+
+                if (institucion.phone) {
+
+                    const p = document.createElement("p");
+                    p.appendChild(document.createTextNode("📞 Teléfono: "));
+
+                    const a = document.createElement("a");
+                    a.textContent = institucion.phone;
+                    a.href = "tel:" + institucion.phone.replace(/[^\d+]/g, "");
+
+                    p.appendChild(a);
+                    tarjeta.appendChild(p);
+                }
+
+                if (institucion.email) {
+
+                    const p = document.createElement("p");
+                    p.appendChild(document.createTextNode("✉️ Correo: "));
+
+                    const a = document.createElement("a");
+                    a.textContent = institucion.email;
+                    a.href = "mailto:" + institucion.email;
+
+                    p.appendChild(a);
+                    tarjeta.appendChild(p);
+                }
+
+                const sitio = validarSitioWeb(institucion.website);
+
+                if (sitio) {
+                    tarjeta.appendChild(
+                        enlace("Visitar sitio web", sitio)
+                    );
+                }
+
+                return tarjeta;
+            }
+
+            // CARGAR DIRECTORIO DESDE SUPABASE
+
+            async function cargarDirectorio() {
+
+                estado.textContent = "Cargando instituciones...";
+
+                const { data, error } = await supabaseClient
+                    .from("help_directory")
+                    .select("id, institution_name, description, phone, email, address, website, created_at")
+                    .order("created_at", { ascending: false });
+
+                if (error) {
+                    console.error("Error al cargar el directorio:", error);
+
+                    estado.textContent =
+                        "No fue posible cargar las instituciones. Intenta nuevamente más tarde.";
+
+                    return;
+                }
+
+                contenedor.replaceChildren();
+
+                if (!data || data.length === 0) {
+
+                    estado.textContent =
+                        "Por el momento no hay instituciones registradas.";
+
+                    const mensaje = elemento(
+                        "p",
+                        "Las nuevas instituciones aparecerán aquí."
+                    );
+
+                    mensaje.className = "directorio-vacio";
+                    contenedor.appendChild(mensaje);
+
+                    return;
+                }
+
+                estado.textContent =
+                    `${data.length} institución(es) disponible(s).`;
+
+                const fragmento = document.createDocumentFragment();
+
+                data.forEach(institucion => {
+                    fragmento.appendChild(
+                        mostrarInstitucion(institucion)
+                    );
+                });
+
+                contenedor.appendChild(fragmento);
+            }
+
+            await cargarDirectorio();
+
+        });
+    </script>
+
+</body>
+</html>

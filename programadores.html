@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galería del proceso de creación del proyecto EDUSEX.">
+
+    <title>EDUSEX | Nuestro proceso</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        /* EVITA MOSTRAR LA PÁGINA ANTES DE VALIDAR LA SESIÓN */
+        body {
+            visibility: hidden;
+        }
+
+        body.sesion-verificada {
+            visibility: visible;
+        }
+
+        /* ENCABEZADO Y NAVEGACIÓN */
+        .navbar-programadores {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .marca-edusex {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 23px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .marca-edusex img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #f5a6d5;
+        }
+
+        .marca-acento {
+            color: #f5a6d5;
+        }
+
+        .enlace-espacio {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .enlace-espacio:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        /* GALERÍA */
+        .galeria-proceso {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+            margin: 25px 0;
+        }
+
+        .foto-proceso {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(63, 25, 77, 0.12);
+            transition: transform 0.2s;
+        }
+
+        .foto-proceso:hover {
+            transform: translateY(-5px);
+        }
+
+        .foto-proceso img {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .foto-proceso .descripcion {
+            padding: 15px;
+        }
+
+        .foto-proceso h3 {
+            margin-top: 0;
+            color: #3F194D;
+        }
+
+        .foto-proceso p {
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        /* PIE DE PÁGINA */
+        .footer-programadores {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+            padding: 25px 15px;
+        }
+
+        .footer-programadores img {
+            display: block;
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: white;
+            margin: 0 auto;
+        }
+
+        .footer-programadores p {
+            margin: 0;
+        }
+
+        .boton-regreso {
+            display: block;
+            width: fit-content;
+            margin: 30px auto;
+        }
+
+        .mensaje-error {
+            display: none;
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 10px;
+            background: #fff0f0;
+            color: #8b1e1e;
+            text-align: center;
+        }
+
+        .mensaje-error.visible {
+            display: block;
+        }
+
+        @media (max-width: 700px) {
+            .navbar-programadores {
+                justify-content: center;
+            }
+
+            .marca-edusex {
+                margin: 5px auto;
+            }
+
+            .enlace-espacio {
+                width: 100%;
+                text-align: center;
+            }
+
+            .foto-proceso img {
+                height: 210px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar navbar-programadores">
+
+        <a href="user-panel.html" class="marca-edusex">
+            <img src="logo.jpeg" alt="Logotipo de EDUSEX">
+            <span>EDU<span class="marca-acento">SEX</span></span>
+        </a>
+
+        <a href="user-panel.html" class="enlace-espacio">
+            Mi espacio
+        </a>
+
+    </nav>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado-pagina">
+        <h1>Nuestro proceso</h1>
+        <p>Conoce cómo se fue creando el proyecto EDUSEX.</p>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+
+        <section class="bloque">
+            <h2>Galería del proceso</h2>
+
+            <p>
+                En esta galería compartimos algunos momentos del desarrollo de
+                EDUSEX: la organización de ideas, la elaboración de materiales,
+                el diseño de la página y el trabajo colaborativo que hicimos
+                para crear un espacio informativo sobre educación sexual.
+            </p>
+        </section>
+
+        <!-- FOTOGRAFÍAS DEL PROCESO -->
+        <section class="galeria-proceso">
+
+            <article class="foto-proceso">
+                <img
+                    src="1.jpeg"
+                    alt="Organización de ideas del proyecto"
+                    loading="lazy"
+                >
+
+                <div class="descripcion">
+                    <h3>Planeación del proyecto</h3>
+                    <p>
+                        Comenzamos organizando nuestras ideas y definiendo los
+                        temas que queríamos compartir con la comunidad estudiantil.
+                    </p>
+                </div>
+            </article>
+
+            <article class="foto-proceso">
+                <img
+                    src="2.jpeg"
+                    alt="Elaboración de materiales del proyecto"
+                    loading="lazy"
+                >
+
+                <div class="descripcion">
+                    <h3>Elaboración de materiales</h3>
+                    <p>
+                        Trabajamos en la preparación de información y recursos
+                        para explicar los temas de manera clara y sencilla.
+                    </p>
+                </div>
+            </article>
+
+            <article class="foto-proceso">
+                <img
+                    src="3.jpeg"
+                    alt="Diseño y desarrollo de la página web"
+                    loading="lazy"
+                >
+
+                <div class="descripcion">
+                    <h3>Diseño de la página</h3>
+                    <p>
+                        Fuimos construyendo las secciones del sitio y organizando
+                        el contenido para que fuera fácil de consultar.
+                    </p>
+                </div>
+            </article>
+
+            <article class="foto-proceso">
+                <img
+                    src="4.jpeg"
+                    alt="Trabajo colaborativo durante el proyecto"
+                    loading="lazy"
+                >
+
+                <div class="descripcion">
+                    <h3>Trabajo colaborativo</h3>
+                    <p>
+                        Compartimos ideas, revisamos avances y colaboramos para
+                        mejorar cada parte de nuestro proyecto EDUSEX.
+                    </p>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- APRENDIZAJES -->
+        <section class="bloque">
+            <h2>Lo que aprendimos</h2>
+
+            <p>
+                Durante este proceso fortalecimos nuestras habilidades de
+                investigación, creatividad, organización y trabajo en equipo.
+                Cada avance nos ayudó a construir un recurso educativo que
+                promueve la información responsable y el cuidado de la salud.
+            </p>
+        </section>
+
+        <!-- REGRESAR AL ESPACIO DEL USUARIO -->
+        <a class="btn boton-regreso" href="user-panel.html">
+            Volver a mi espacio
+        </a>
+
+        <div
+            id="mensajeError"
+            class="mensaje-error"
+            role="alert"
+            aria-live="polite"
+        ></div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer footer-programadores">
+
+        <img src="logo.jpeg" alt="Logo de EDUSEX">
+
+        <p>EDUSEX | El conocimiento se construye en equipo.</p>
+        <p>CECyTEM Plantel Villa Victoria</p>
+
+    </footer>
+
+    <!-- CONEXIÓN CON SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <!-- VALIDACIÓN DE SESIÓN Y PERMISOS -->
+    <script>
+        (async function validarAccesoUsuario() {
+            const mensajeError = document.getElementById("mensajeError");
+
+            function mostrarError(mensaje) {
+                mensajeError.textContent = mensaje;
+                mensajeError.classList.add("visible");
+                document.body.classList.add("sesion-verificada");
+            }
+
+            try {
+                const supabase = window.edusexSupabase;
+
+                if (!supabase) {
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+                const {
+                    data: { session },
+                    error: sessionError
+                } = await supabase.auth.getSession();
+
+                if (sessionError || !session) {
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+                const {
+                    data: perfil,
+                    error: perfilError
+                } = await supabase
+                    .from("profiles")
+                    .select("role")
+                    .eq("id", session.user.id)
+                    .single();
+
+                if (perfilError || !perfil) {
+                    console.error("No se pudo consultar el perfil:", perfilError);
+
+                    mostrarError(
+                        "No fue posible verificar tus permisos. " +
+                        "Tu sesión sigue activa. Recarga la página o inténtalo más tarde."
+                    );
+                    return;
+                }
+
+                if (perfil.role === "admin") {
+                    window.location.replace("admin.html");
+                    return;
+                }
+
+                if (perfil.role !== "user") {
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+                document.body.classList.add("sesion-verificada");
+
+            } catch (error) {
+                console.error("Error al validar el acceso:", error);
+
+                mostrarError(
+                    "Ocurrió un problema al verificar el acceso. " +
+                    "Puedes recargar la página para intentarlo nuevamente."
+                );
+            }
+        })();
+    </script>
+
+</body>
+</html>

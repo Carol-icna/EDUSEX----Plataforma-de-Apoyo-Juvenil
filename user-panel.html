@@ -1,0 +1,1147 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3F194D">
+    <title>Mi espacio | EDUSEX</title>
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        :root {
+            --berenjena: #3F194D;
+            --purpura: #68097E;
+            --magenta: #C91C7A;
+            --coral: #E8675C;
+            --ambar: #FFCA06;
+            --fondo: #FFF7FC;
+            --blanco: #FFFFFF;
+            --texto: #34213B;
+            --secundario: #6B5870;
+            --borde: #EAD9ED;
+            --sombra: 0 8px 25px rgba(63, 25, 77, .07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ENCABEZADO */
+
+        .header {
+            background: var(--berenjena);
+            color: white;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 4px 15px #3F194D20;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            background: white;
+            border-radius: 13px;
+            padding: 3px;
+            flex-shrink: 0;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            letter-spacing: 1.5px;
+        }
+
+        .brand span {
+            display: block;
+            color: #F3DFF4;
+            font-size: 11px;
+            letter-spacing: .5px;
+        }
+
+        .header button {
+            background: transparent;
+            border: 1px solid #FFFFFF80;
+            border-radius: 25px;
+            color: white;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .header button:hover {
+            background: var(--magenta);
+            border-color: var(--magenta);
+            transform: translateY(-2px);
+        }
+
+        /* CONTENEDOR */
+
+        .container {
+            max-width: 1180px;
+            width: 92%;
+            margin: auto;
+            padding: 35px 0 45px;
+        }
+
+        /* BIENVENIDA */
+
+        .welcome {
+            position: relative;
+            overflow: hidden;
+            padding: 42px;
+            border-radius: 22px;
+            color: white;
+            background: linear-gradient(
+                120deg,
+                var(--berenjena),
+                var(--purpura),
+                var(--magenta)
+            );
+            margin-bottom: 25px;
+            box-shadow: 0 12px 30px #68097E20;
+        }
+
+        .welcome::after {
+            content: "✦";
+            position: absolute;
+            right: 55px;
+            top: 15px;
+            font-size: 110px;
+            color: #FFFFFF12;
+            pointer-events: none;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            padding: 6px 13px;
+            border: 1px solid #FFFFFF50;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 14px;
+            color: #FFEAF8;
+        }
+
+        .welcome h1 {
+            font-size: clamp(25px, 4vw, 34px);
+            line-height: 1.3;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome p {
+            max-width: 690px;
+            line-height: 1.8;
+            color: #F8EAF8;
+            font-size: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ¿QUÉ ES EDUSEX? */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 25px;
+            align-items: center;
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 19px;
+            padding: 28px;
+            margin-bottom: 38px;
+            box-shadow: var(--sombra);
+        }
+
+        .about h2 {
+            color: var(--berenjena);
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .about p {
+            color: var(--secundario);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .about-highlight {
+            background: #FFF2FA;
+            border-left: 4px solid var(--magenta);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .about-highlight strong {
+            display: block;
+            color: var(--purpura);
+            margin-bottom: 7px;
+        }
+
+        .about-highlight span {
+            color: var(--secundario);
+            font-size: 13px;
+        }
+
+        /* TÍTULOS */
+
+        .section-heading {
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            color: var(--berenjena);
+            font-size: 23px;
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            color: var(--secundario);
+            font-size: 14px;
+        }
+
+        /* TARJETAS */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 18px;
+            padding: 24px;
+            min-height: 255px;
+            transition: .25s ease;
+            box-shadow: 0 4px 14px #3F194D08;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra);
+            border-color: #D8B8E0;
+        }
+
+        .card-icon {
+            width: 51px;
+            height: 51px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: #F8EAF8;
+            font-size: 25px;
+            margin-bottom: 17px;
+        }
+
+        .card h3 {
+            color: var(--berenjena);
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .card p {
+            color: var(--secundario);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--purpura);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: .25s;
+        }
+
+        .card a:hover {
+            background: var(--magenta);
+            transform: translateY(-2px);
+        }
+
+        .card-sep {
+            background: linear-gradient(145deg, #FFFFFF, #FFF2FA);
+        }
+
+        .card-sep .card-icon {
+            background: #F2E4FA;
+        }
+
+        .card-project .card-icon {
+            background: #FFF3D8;
+        }
+
+        /* CAJA DE COMENTARIOS */
+
+        .comments-box {
+            margin-top: 40px;
+            padding: 28px;
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 19px;
+            box-shadow: var(--sombra);
+        }
+
+        .comments-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 18px;
+        }
+
+        .comments-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #F8EAF8;
+            font-size: 23px;
+            flex-shrink: 0;
+        }
+
+        .comments-heading h2 {
+            color: var(--berenjena);
+            font-size: 21px;
+        }
+
+        .comments-heading p {
+            color: var(--secundario);
+            font-size: 12px;
+        }
+
+        .comments-description {
+            color: var(--secundario);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .comments-form label {
+            display: block;
+            color: var(--berenjena);
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .comments-form textarea {
+            width: 100%;
+            min-height: 115px;
+            resize: vertical;
+            padding: 14px;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            outline: none;
+            background: #FFFAFE;
+            color: var(--texto);
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            transition: .2s;
+        }
+
+        .comments-form textarea:focus {
+            border-color: var(--magenta);
+            box-shadow: 0 0 0 3px #C91C7A18;
+        }
+
+        .comments-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 13px;
+        }
+
+        .comments-note {
+            color: var(--secundario);
+            font-size: 11px;
+        }
+
+        .comments-submit {
+            border: none;
+            border-radius: 25px;
+            padding: 11px 22px;
+            background: var(--purpura);
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .comments-submit:hover {
+            background: var(--magenta);
+            transform: translateY(-2px);
+        }
+
+        .comments-submit:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .comments-status {
+            min-height: 22px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--purpura);
+        }
+
+        .comments-list-heading {
+            margin-top: 28px;
+            margin-bottom: 14px;
+            padding-top: 20px;
+            border-top: 1px solid var(--borde);
+            color: var(--berenjena);
+            font-size: 16px;
+        }
+
+        .comments-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .comment-item {
+            padding: 16px;
+            border: 1px solid var(--borde);
+            border-radius: 13px;
+            background: #FFFAFE;
+        }
+
+        .comment-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 7px;
+        }
+
+        .comment-author {
+            color: var(--purpura);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .comment-date {
+            color: var(--secundario);
+            font-size: 11px;
+        }
+
+        .comment-text {
+            color: var(--texto);
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .comments-empty {
+            padding: 18px;
+            text-align: center;
+            color: var(--secundario);
+            font-size: 13px;
+            background: #FFFAFE;
+            border: 1px dashed var(--borde);
+            border-radius: 12px;
+        }
+
+        /* PERFIL */
+
+        .profile-box {
+            margin-top: 40px;
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 19px;
+            padding: 28px;
+            box-shadow: var(--sombra);
+        }
+
+        .profile-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .profile-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #F8EAF8;
+            font-size: 23px;
+        }
+
+        .profile-heading h2 {
+            color: var(--berenjena);
+            font-size: 21px;
+        }
+
+        .profile-heading p {
+            color: var(--secundario);
+            font-size: 12px;
+        }
+
+        .profile-data {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .profile-item {
+            background: #FFF8FD;
+            border: 1px solid var(--borde);
+            padding: 15px;
+            border-radius: 12px;
+            min-width: 0;
+        }
+
+        .profile-item strong {
+            display: block;
+            color: var(--berenjena);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .profile-item span {
+            color: var(--secundario);
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        /* PIE */
+
+        footer {
+            background: var(--berenjena);
+            color: #F8EAF8;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 12px;
+        }
+
+        footer img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            background: white;
+            border-radius: 10px;
+            padding: 3px;
+            display: block;
+            margin: 0 auto 10px;
+        }
+
+        footer p {
+            margin: 3px 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 13px 5%;
+            }
+
+            .logo {
+                width: 42px;
+                height: 42px;
+            }
+
+            .brand h2 {
+                font-size: 18px;
+            }
+
+            .brand span {
+                font-size: 10px;
+            }
+
+            .header button {
+                padding: 9px 12px;
+                font-size: 11px;
+            }
+
+            .container {
+                width: 91%;
+                padding: 25px 0 35px;
+            }
+
+            .welcome {
+                padding: 27px 22px;
+                border-radius: 17px;
+            }
+
+            .welcome::after {
+                right: 12px;
+                font-size: 75px;
+            }
+
+            .welcome p {
+                font-size: 13px;
+            }
+
+            .about {
+                padding: 21px;
+            }
+
+            .about h2 {
+                font-size: 20px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .card {
+                min-height: auto;
+                padding: 21px;
+            }
+
+            .profile-box,
+            .comments-box {
+                padding: 21px;
+            }
+
+            .profile-data {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+
+            .comments-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .comments-submit {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <div class="brand">
+            <img src="logo.jpeg" alt="Logo de EDUSEX" class="logo">
+            <div>
+                <h2>EDUSEX</h2>
+                <span>Mi espacio personal</span>
+            </div>
+        </div>
+
+        <button id="logoutButton" type="button">
+            Cerrar sesión ↪
+        </button>
+    </header>
+
+    <main class="container">
+
+        <!-- BIENVENIDA -->
+        <section class="welcome">
+            <span class="welcome-label">ESPACIO DEL USUARIO</span>
+
+            <h1>¡Hola, <span id="userName">usuario</span>! 💜</h1>
+
+            <p>
+                Te damos la bienvenida a tu espacio personal de EDUSEX.
+                Aquí encontrarás información educativa, materiales de apoyo,
+                orientación y recursos para conocer más sobre la salud sexual
+                y reproductiva.
+            </p>
+        </section>
+
+        <!-- ¿QUÉ ES EDUSEX? -->
+        <section class="about">
+            <div>
+                <h2>¿Qué es EDUSEX? 💜</h2>
+
+                <p>
+                    EDUSEX es una plataforma educativa de apoyo juvenil que
+                    busca brindar información clara, responsable y accesible
+                    sobre salud sexual y reproductiva. Su propósito es fomentar
+                    el aprendizaje, la prevención, el autocuidado y la toma de
+                    decisiones informadas mediante contenidos educativos,
+                    materiales de consulta y herramientas de orientación.
+                </p>
+            </div>
+
+            <div class="about-highlight">
+                <strong>Infórmate, aprende y decide.</strong>
+                <span>
+                    Un espacio para resolver dudas, conocer recursos y acceder
+                    a información educativa de manera responsable.
+                </span>
+            </div>
+        </section>
+
+        <!-- SECCIONES EDUSEX -->
+        <section>
+            <div class="section-heading">
+                <h2>Explora EDUSEX</h2>
+                <p>Selecciona el apartado que deseas consultar.</p>
+            </div>
+
+            <div class="grid">
+
+                <article class="card">
+                    <div class="card-icon">📖</div>
+                    <h3>Información general</h3>
+                    <p>
+                        Aprende sobre salud sexual, prevención,
+                        bienestar y decisiones informadas.
+                    </p>
+                    <a href="informacion.html">Consultar información →</a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">💗</div>
+                    <h3>Métodos anticonceptivos</h3>
+                    <p>
+                        Conoce diferentes métodos anticonceptivos,
+                        sus características y su importancia.
+                    </p>
+                    <a href="metodos.html">Explorar métodos →</a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">🏥</div>
+                    <h3>Centros de apoyo</h3>
+                    <p>
+                        Encuentra instituciones y recursos de
+                        orientación y atención.
+                    </p>
+                    <a href="centros.html">Consultar directorio →</a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">❓</div>
+                    <h3>Preguntas frecuentes</h3>
+                    <p>
+                        Consulta respuestas a dudas generales sobre
+                        salud sexual y reproductiva.
+                    </p>
+                    <a href="preguntas.html">Ver preguntas →</a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>Material informativo</h3>
+                    <p>
+                        Consulta folletos, trípticos, carteles y
+                        otros recursos educativos.
+                    </p>
+                    <a href="material.html">Consultar materiales →</a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">📢</div>
+                    <h3>Campañas</h3>
+                    <p>
+                        Conoce las campañas y actividades de
+                        información y prevención.
+                    </p>
+                    <a href="campanas.html">Ver campañas →</a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">🤖</div>
+                    <h3>Chatbot EDUSEX</h3>
+                    <p>
+                        Explora una herramienta interactiva para
+                        consultar dudas y recibir orientación educativa.
+                    </p>
+                    <a href="chatbot.html">Abrir chatbot →</a>
+                </article>
+
+                <article class="card card-sep">
+                    <div class="card-icon">🏛️</div>
+                    <h3>Información oficial SEP</h3>
+                    <p>
+                        Consulta documentos y materiales institucionales
+                        relacionados con educación y prevención.
+                    </p>
+                    <a href="sep.html">Consultar documentos →</a>
+                </article>
+
+                <article class="card card-project">
+                    <div class="card-icon">💻</div>
+                    <h3>Conoce nuestro proyecto</h3>
+                    <p>
+                        Descubre el desarrollo de EDUSEX y el trabajo
+                        realizado por el equipo.
+                    </p>
+                    <a href="programadores.html">Conocer el proyecto →</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CAJA DE COMENTARIOS -->
+        <section class="comments-box" id="comentarios">
+
+            <div class="comments-heading">
+                <div class="comments-icon">💬</div>
+
+                <div>
+                    <h2>Tu opinión nos importa 💜</h2>
+                    <p>Comparte tu experiencia con EDUSEX.</p>
+                </div>
+            </div>
+
+            <p class="comments-description">
+                Puedes compartir sugerencias, opiniones o comentarios
+                sobre la plataforma. Tu participación nos ayuda a mejorar.
+            </p>
+
+            <form class="comments-form" id="commentForm">
+
+                <label for="commentText">Escribe tu comentario</label>
+
+                <textarea
+                    id="commentText"
+                    name="comment"
+                    maxlength="1000"
+                    placeholder="¿Qué te parece EDUSEX? ¿Qué mejorarías?"
+                    required
+                ></textarea>
+
+                <div class="comments-actions">
+                    <span class="comments-note">
+                        Máximo 1000 caracteres. Mantengamos un espacio respetuoso.
+                    </span>
+
+                    <button
+                        type="submit"
+                        class="comments-submit"
+                        id="commentSubmit"
+                    >
+                        Publicar comentario →
+                    </button>
+                </div>
+
+                <p
+                    class="comments-status"
+                    id="commentStatus"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+            <h3 class="comments-list-heading">Comentarios de la comunidad</h3>
+
+            <div class="comments-list" id="commentsList">
+                <div class="comments-empty">
+                    Cargando comentarios...
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PERFIL DEL USUARIO -->
+        <section class="profile-box">
+            <div class="profile-heading">
+                <div class="profile-icon">👤</div>
+                <div>
+                    <h2>Mi perfil</h2>
+                    <p>Información de tu cuenta personal.</p>
+                </div>
+            </div>
+
+            <div class="profile-data">
+                <div class="profile-item">
+                    <strong>Nombre completo</strong>
+                    <span id="profileName">Cargando...</span>
+                </div>
+
+                <div class="profile-item">
+                    <strong>Correo electrónico</strong>
+                    <span id="profileEmail">Cargando...</span>
+                </div>
+
+                <div class="profile-item">
+                    <strong>Tipo de cuenta</strong>
+                    <span>Usuario</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <img src="logo.jpeg" alt="Logo EDUSEX">
+        <p><strong>EDUSEX | Plataforma de Apoyo Juvenil</strong></p>
+        <p>Educación, información y orientación.</p>
+        <p>© 2026 EDUSEX. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- CONEXIÓN SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="user.js"></script>
+
+    <!-- FUNCIONES DE COMENTARIOS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            const supabase = window.edusexSupabase;
+
+            const commentForm = document.getElementById("commentForm");
+            const commentText = document.getElementById("commentText");
+            const commentSubmit = document.getElementById("commentSubmit");
+            const commentStatus = document.getElementById("commentStatus");
+            const commentsList = document.getElementById("commentsList");
+
+            if (!supabase) {
+                commentStatus.textContent =
+                    "No se pudo conectar con el servicio. Recarga la página.";
+                commentsList.textContent =
+                    "No fue posible cargar los comentarios.";
+                commentSubmit.disabled = true;
+                return;
+            }
+
+            let currentUser = null;
+            let currentUserName = "Usuario";
+
+            function mostrarEstado(mensaje, esError = false) {
+                commentStatus.textContent = mensaje;
+                commentStatus.style.color = esError
+                    ? "#C0395B"
+                    : "#68097E";
+            }
+
+            function mostrarFecha(fecha) {
+                if (!fecha) return "";
+
+                const fechaObj = new Date(fecha);
+
+                if (Number.isNaN(fechaObj.getTime())) return "";
+
+                return fechaObj.toLocaleString("es-MX", {
+                    dateStyle: "medium",
+                    timeStyle: "short"
+                });
+            }
+
+            function crearComentario(comentario) {
+                const article = document.createElement("article");
+                article.className = "comment-item";
+
+                const top = document.createElement("div");
+                top.className = "comment-top";
+
+                const author = document.createElement("span");
+                author.className = "comment-author";
+                author.textContent = comentario.user_name || "Usuario EDUSEX";
+
+                const date = document.createElement("span");
+                date.className = "comment-date";
+                date.textContent = mostrarFecha(comentario.created_at);
+
+                const content = document.createElement("p");
+                content.className = "comment-text";
+                content.textContent = comentario.comment || "";
+
+                top.append(author, date);
+                article.append(top, content);
+
+                return article;
+            }
+
+            async function cargarComentarios() {
+                commentsList.replaceChildren();
+
+                const { data, error } = await supabase
+                    .from("edusex_comments")
+                    .select("id, user_name, comment, created_at")
+                    .order("created_at", { ascending: false })
+                    .limit(50);
+
+                if (error) {
+                    console.error("Error al cargar comentarios:", error);
+
+                    const message = document.createElement("div");
+                    message.className = "comments-empty";
+                    message.textContent =
+                        "No se pudieron cargar los comentarios. Verifica la configuración de Supabase.";
+                    commentsList.appendChild(message);
+                    return;
+                }
+
+                if (!data || data.length === 0) {
+                    const empty = document.createElement("div");
+                    empty.className = "comments-empty";
+                    empty.textContent =
+                        "Todavía no hay comentarios. ¡Puedes compartir el primero!";
+                    commentsList.appendChild(empty);
+                    return;
+                }
+
+                data.forEach(comentario => {
+                    commentsList.appendChild(crearComentario(comentario));
+                });
+            }
+
+            async function iniciarComentarios() {
+                const { data, error } = await supabase.auth.getSession();
+
+                if (error || !data.session) {
+                    commentSubmit.disabled = true;
+                    commentText.disabled = true;
+                    mostrarEstado(
+                        "Necesitas iniciar sesión para publicar un comentario.",
+                        true
+                    );
+                    commentsList.textContent =
+                        "Inicia sesión para consultar los comentarios.";
+                    return;
+                }
+
+                currentUser = data.session.user;
+
+                const { data: profile, error: profileError } = await supabase
+                    .from("profiles")
+                    .select("full_name")
+                    .eq("id", currentUser.id)
+                    .maybeSingle();
+
+                if (profileError) {
+                    console.error("Error al consultar el perfil:", profileError);
+                    mostrarEstado(
+                        "No se pudo consultar tu nombre de usuario. Intenta recargar.",
+                        true
+                    );
+                    commentSubmit.disabled = true;
+                    return;
+                }
+
+                currentUserName =
+                    profile?.full_name ||
+                    currentUser.user_metadata?.full_name ||
+                    "Usuario EDUSEX";
+
+                await cargarComentarios();
+            }
+
+            commentForm.addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                if (!currentUser) {
+                    mostrarEstado(
+                        "Tu sesión no está disponible. Inicia sesión nuevamente.",
+                        true
+                    );
+                    return;
+                }
+
+                const texto = commentText.value.trim();
+
+                if (!texto) {
+                    mostrarEstado("Escribe un comentario antes de publicarlo.", true);
+                    return;
+                }
+
+                if (texto.length > 1000) {
+                    mostrarEstado(
+                        "Tu comentario no puede superar los 1000 caracteres.",
+                        true
+                    );
+                    return;
+                }
+
+                commentSubmit.disabled = true;
+                commentSubmit.textContent = "Publicando...";
+                mostrarEstado("");
+
+                const { error } = await supabase
+                    .from("edusex_comments")
+                    .insert({
+                        user_id: currentUser.id,
+                        user_name: currentUserName,
+                        comment: texto
+                    });
+
+                if (error) {
+                    console.error("Error al publicar comentario:", error);
+                    mostrarEstado(
+                        "No se pudo publicar. Revisa la configuración de Supabase e inténtalo nuevamente.",
+                        true
+                    );
+                } else {
+                    commentText.value = "";
+                    mostrarEstado("¡Tu comentario se publicó correctamente! 💜");
+                    await cargarComentarios();
+                }
+
+                commentSubmit.disabled = false;
+                commentSubmit.textContent = "Publicar comentario →";
+            });
+
+            await iniciarComentarios();
+        });
+    </script>
+
+</body>
+</html>

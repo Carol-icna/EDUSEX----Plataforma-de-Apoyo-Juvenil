@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acceso a la plataforma educativa EDUSEX.">
+
+    <title>EDUSEX | Acceso al sistema</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        :root {
+            --berenjena: #3F194D;
+            --purpura: #68097E;
+            --magenta: #C91C7A;
+            --coral: #E8675C;
+            --ambar: #FFCA06;
+            --fondo: #FFF7FC;
+            --blanco: #FFFFFF;
+            --texto: #34213B;
+            --secundario: #6B5870;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--texto);
+            background:
+                radial-gradient(circle at top left, #F0DFF5, transparent 38%),
+                radial-gradient(circle at bottom right, #FCE5F1, transparent 35%),
+                var(--fondo);
+        }
+
+        /* ===== NAVEGACIÓN ===== */
+
+        .acceso-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 6%;
+            background: var(--blanco);
+            box-shadow: 0 4px 15px rgba(63, 25, 77, .10);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--berenjena);
+            font-size: 23px;
+            font-weight: 900;
+            text-decoration: none;
+        }
+
+        .marca img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .marca span span {
+            color: var(--magenta);
+        }
+
+        .volver-inicio {
+            padding: 10px 16px;
+            border-radius: 8px;
+            color: var(--purpura);
+            font-weight: bold;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .volver-inicio:hover {
+            background: #F0DFF5;
+        }
+
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+
+        .contenedor-acceso {
+            width: 100%;
+            max-width: 1100px;
+            min-height: calc(100vh - 100px);
+            margin: auto;
+            padding: 65px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .encabezado-acceso {
+            max-width: 720px;
+            margin-bottom: 45px;
+            text-align: center;
+        }
+
+        .etiqueta-acceso {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 8px 15px;
+            border-radius: 30px;
+            background: #F0DFF5;
+            color: var(--purpura);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .encabezado-acceso h1 {
+            margin: 0 0 15px;
+            color: var(--berenjena);
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 900;
+        }
+
+        .encabezado-acceso h1 span {
+            color: var(--magenta);
+        }
+
+        .encabezado-acceso p {
+            margin: 0;
+            color: var(--secundario);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* ===== TARJETAS DE ACCESO ===== */
+
+        .opciones-acceso {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tarjeta-acceso {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 38px 30px;
+            overflow: hidden;
+            border: 1px solid #E8D5ED;
+            border-radius: 20px;
+            background: var(--blanco);
+            text-align: center;
+            box-shadow: 0 8px 28px rgba(63, 25, 77, .09);
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .tarjeta-acceso:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(63, 25, 77, .15);
+        }
+
+        .tarjeta-acceso::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--purpura);
+        }
+
+        .tarjeta-acceso.usuario::before {
+            background: var(--magenta);
+        }
+
+        .icono-tarjeta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 95px;
+            height: 95px;
+            margin-bottom: 22px;
+            border-radius: 50%;
+            background: #F0DFF5;
+            color: var(--purpura);
+            font-size: 43px;
+        }
+
+        .usuario .icono-tarjeta {
+            background: #FCE5F1;
+            color: var(--magenta);
+        }
+
+        .tarjeta-acceso h2 {
+            margin: 0 0 12px;
+            color: var(--berenjena);
+            font-size: 25px;
+        }
+
+        .tarjeta-acceso p {
+            min-height: 75px;
+            margin: 0 0 22px;
+            color: var(--secundario);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* ===== BOTONES ===== */
+
+        .btn-acceso {
+            display: inline-block;
+            width: 100%;
+            max-width: 260px;
+            padding: 14px 20px;
+            border: 2px solid var(--purpura);
+            border-radius: 10px;
+            background: var(--purpura);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            transition: background .3s, border-color .3s, transform .3s, box-shadow .3s;
+        }
+
+        .btn-acceso:hover {
+            background: var(--berenjena);
+            border-color: var(--berenjena);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(63, 25, 77, .20);
+        }
+
+        .usuario .btn-acceso {
+            background: var(--magenta);
+            border-color: var(--magenta);
+            color: #FFFFFF;
+        }
+
+        .usuario .btn-acceso:hover {
+            background: #A91465;
+            border-color: #A91465;
+            color: #FFFFFF;
+        }
+
+        .btn-acceso:focus-visible,
+        .volver-inicio:focus-visible {
+            outline: 3px solid var(--ambar);
+            outline-offset: 4px;
+        }
+
+        .nota-acceso {
+            margin-top: 35px;
+            color: var(--secundario);
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        /* ===== PIE DE PÁGINA ===== */
+
+        .footer-acceso {
+            padding: 20px;
+            background: var(--berenjena);
+            color: var(--blanco);
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .footer-acceso p {
+            margin: 4px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+
+        @media (max-width: 700px) {
+            .contenedor-acceso {
+                padding: 45px 20px;
+            }
+
+            .opciones-acceso {
+                grid-template-columns: 1fr;
+                max-width: 430px;
+                gap: 22px;
+            }
+
+            .tarjeta-acceso {
+                padding: 30px 22px;
+            }
+
+            .tarjeta-acceso p {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .acceso-navbar {
+                padding: 10px 15px;
+            }
+
+            .marca {
+                font-size: 19px;
+            }
+
+            .marca img {
+                width: 38px;
+                height: 38px;
+            }
+
+            .volver-inicio {
+                font-size: 13px;
+                padding: 8px;
+            }
+
+            .encabezado-acceso p {
+                font-size: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== BARRA DE NAVEGACIÓN ===== -->
+
+    <header class="acceso-navbar">
+
+        <a href="index.html" class="marca">
+            <img src="logo.jpeg" alt="Logo EDUSEX">
+            <span>EDU<span>SEX</span></span>
+        </a>
+
+        <a href="index.html" class="volver-inicio">
+            ← Volver al inicio
+        </a>
+
+    </header>
+
+    <!-- ===== SELECCIÓN DE ACCESO ===== -->
+
+    <main class="contenedor-acceso">
+
+        <section class="encabezado-acceso">
+
+            <span class="etiqueta-acceso">
+                PLATAFORMA EDUCATIVA
+            </span>
+
+            <h1>
+                Bienvenido/a a <span>EDUSEX</span>
+            </h1>
+
+            <p>
+                Selecciona el tipo de acceso que deseas utilizar
+                para ingresar a nuestra plataforma educativa.
+            </p>
+
+        </section>
+
+        <section class="opciones-acceso">
+
+            <!-- ===== ADMINISTRADOR ===== -->
+
+            <article class="tarjeta-acceso administrador">
+
+                <div class="icono-tarjeta" aria-hidden="true">
+                    🛡️
+                </div>
+
+                <h2>Administrador</h2>
+
+                <p>
+                    Accede al panel de administración para gestionar
+                    los contenidos, usuarios, categorías, documentos
+                    oficiales y recursos de EDUSEX.
+                </p>
+
+                <a href="admin-login.html" class="btn-acceso">
+                    Ingresar como administrador →
+                </a>
+
+            </article>
+
+            <!-- ===== USUARIO ===== -->
+
+            <article class="tarjeta-acceso usuario">
+
+                <div class="icono-tarjeta" aria-hidden="true">
+                    👤
+                </div>
+
+                <h2>Usuario</h2>
+
+                <p>
+                    Ingresa a tu cuenta o crea una nueva para consultar
+                    materiales educativos, información y recursos
+                    disponibles en EDUSEX.
+                </p>
+
+                <a href="user-login.html" class="btn-acceso">
+                    Ingresar como usuario →
+                </a>
+
+            </article>
+
+        </section>
+
+        <p class="nota-acceso">
+            EDUSEX · Educación · Prevención · Bienestar
+            <br>
+            Proyecto educativo del CECyTEM Villa Victoria.
+        </p>
+
+    </main>
+
+    <!-- ===== PIE DE PÁGINA ===== -->
+
+    <footer class="footer-acceso">
+
+        <p>
+            <strong>EDUSEX</strong> | Plataforma educativa
+        </p>
+
+        <p>
+            Informar, orientar y promover decisiones responsables.
+        </p>
+
+    </footer>
+
+</body>
+</html>

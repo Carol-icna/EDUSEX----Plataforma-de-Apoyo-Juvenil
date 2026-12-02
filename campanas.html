@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce las campañas de información, prevención y bienestar juvenil de EDUSEX.">
+
+    <title>EDUSEX | Campañas</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        /* EVITA MOSTRAR LA PÁGINA ANTES DE VALIDAR LA SESIÓN */
+        body {
+            visibility: hidden;
+        }
+
+        body.sesion-verificada {
+            visibility: visible;
+        }
+
+        /* ENCABEZADO */
+        .encabezado-pagina p {
+            max-width: 750px;
+            margin: 10px auto;
+            line-height: 1.7;
+        }
+
+        /* GALERÍA DE CAMPAÑAS */
+        .galeria-campanas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+            margin: 25px 0;
+        }
+
+        .tarjeta-campana {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(63, 25, 77, 0.12);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .tarjeta-campana:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(63, 25, 77, 0.17);
+        }
+
+        .imagen-tarjeta {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            cursor: zoom-in;
+            transition: filter 0.25s;
+        }
+
+        .imagen-tarjeta:hover {
+            filter: brightness(0.9);
+        }
+
+        .contenido-tarjeta {
+            padding: 17px;
+        }
+
+        .contenido-tarjeta h3 {
+            margin-top: 0;
+            color: #3F194D;
+        }
+
+        .contenido-tarjeta p {
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .texto-ampliar {
+            margin-top: 12px !important;
+            color: #7b3971;
+            font-size: 13px;
+        }
+
+        /* VISOR DE IMÁGENES */
+        .visor-imagen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            padding: 25px;
+            background: rgba(8, 13, 25, 0.92);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visor-imagen.activo {
+            display: flex;
+        }
+
+        .visor-contenido {
+            max-width: 1000px;
+            max-height: 90vh;
+            width: 100%;
+            text-align: center;
+        }
+
+        .visor-contenido img {
+            display: block;
+            max-width: 100%;
+            max-height: 78vh;
+            width: auto;
+            height: auto;
+            margin: 0 auto;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 8px 35px #00000070;
+        }
+
+        .visor-titulo {
+            margin-top: 12px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .cerrar-visor {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            width: 46px;
+            height: 46px;
+            border: 0;
+            border-radius: 50%;
+            background: white;
+            color: #28152d;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .cerrar-visor:hover {
+            background: #f5a6d5;
+        }
+
+        /* BOTÓN DE REGRESO */
+        .boton-regreso {
+            display: block;
+            width: fit-content;
+            margin: 30px auto;
+        }
+
+        /* MENSAJE DE ERROR */
+        .mensaje-error {
+            display: none;
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 10px;
+            background: #fff0f0;
+            color: #8b1e1e;
+            text-align: center;
+        }
+
+        .mensaje-error.visible {
+            display: block;
+        }
+
+        /* PIE DE PÁGINA */
+        .footer-campanas {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+            padding: 25px 15px;
+        }
+
+        .footer-campanas img {
+            display: block;
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: white;
+            margin: 0 auto;
+        }
+
+        .footer-campanas p {
+            margin: 0;
+        }
+
+        @media (max-width: 700px) {
+            .visor-imagen {
+                padding: 12px;
+            }
+
+            .imagen-tarjeta {
+                height: 210px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado-pagina">
+        <h1>Campañas EDUSEX</h1>
+        <p>
+            Informar, prevenir y crear conciencia también es una forma
+            de cuidar nuestra salud y bienestar.
+        </p>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+
+        <section class="bloque">
+            <h2>Conoce nuestras campañas</h2>
+
+            <p>
+                En EDUSEX buscamos promover la educación sexual y
+                reproductiva mediante campañas informativas y actividades
+                de sensibilización dirigidas a la comunidad estudiantil.
+                Nuestro propósito es fomentar el acceso a información
+                confiable, el respeto, la prevención y la toma de decisiones
+                responsables.
+            </p>
+        </section>
+
+        <!-- GALERÍA DE CAMPAÑAS -->
+        <section class="galeria-campanas">
+
+            <article class="tarjeta-campana">
+                <img
+                    class="imagen-tarjeta"
+                    src="info 1.jpeg"
+                    alt="Material de campaña informativa"
+                    loading="lazy"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Ampliar imagen de campaña informativa"
+                >
+
+                <div class="contenido-tarjeta">
+                    <h3>Información para todos</h3>
+                    <p>
+                        Promovemos el acceso a información clara y confiable
+                        para que las y los jóvenes conozcan más sobre su salud
+                        y bienestar.
+                    </p>
+                    <p class="texto-ampliar">🔍 Toca la imagen para ampliarla.</p>
+                </div>
+            </article>
+
+            <article class="tarjeta-campana">
+                <img
+                    class="imagen-tarjeta"
+                    src="info 2.jpeg"
+                    alt="Material educativo de prevención"
+                    loading="lazy"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Ampliar imagen de prevención"
+                >
+
+                <div class="contenido-tarjeta">
+                    <h3>Prevención y autocuidado</h3>
+                    <p>
+                        Compartimos información que ayuda a reconocer
+                        la importancia de la prevención y el cuidado
+                        responsable de la salud.
+                    </p>
+                    <p class="texto-ampliar">🔍 Toca la imagen para ampliarla.</p>
+                </div>
+            </article>
+
+            <article class="tarjeta-campana">
+                <img
+                    class="imagen-tarjeta"
+                    src="trip.jpeg"
+                    alt="Tríptico de campaña educativa"
+                    loading="lazy"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Ampliar tríptico de campaña"
+                >
+
+                <div class="contenido-tarjeta">
+                    <h3>Conoce y aprende</h3>
+                    <p>
+                        Utilizamos materiales educativos para explicar
+                        temas importantes de salud sexual y reproductiva
+                        de una manera sencilla.
+                    </p>
+                    <p class="texto-ampliar">🔍 Toca la imagen para ampliarla.</p>
+                </div>
+            </article>
+
+            <article class="tarjeta-campana">
+                <img
+                    class="imagen-tarjeta"
+                    src="cartel.jpeg"
+                    alt="Cartel de sensibilización EDUSEX"
+                    loading="lazy"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Ampliar cartel de campaña"
+                >
+
+                <div class="contenido-tarjeta">
+                    <h3>Hablemos sin prejuicios</h3>
+                    <p>
+                        Fomentamos espacios de respeto, confianza y diálogo
+                        para combatir la desinformación y los prejuicios.
+                    </p>
+                    <p class="texto-ampliar">🔍 Toca la imagen para ampliarla.</p>
+                </div>
+            </article>
+
+            <article class="tarjeta-campana">
+                <img
+                    class="imagen-tarjeta"
+                    src="acti.jpeg"
+                    alt="Actividad de sensibilización en el plantel"
+                    loading="lazy"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Ampliar fotografía de actividad"
+                >
+
+                <div class="contenido-tarjeta">
+                    <h3>Participación estudiantil</h3>
+                    <p>
+                        Impulsamos la participación de la comunidad escolar
+                        en actividades que promueven el aprendizaje,
+                        la reflexión y el bienestar.
+                    </p>
+                    <p class="texto-ampliar">🔍 Toca la imagen para ampliarla.</p>
+                </div>
+            </article>
+
+            <article class="tarjeta-campana">
+                <img
+                    class="imagen-tarjeta"
+                    src="otro.png"
+                    alt="Otros recursos de las campañas EDUSEX"
+                    loading="lazy"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Ampliar otros recursos de campaña"
+                >
+
+                <div class="contenido-tarjeta">
+                    <h3>Comparte lo que sabes</h3>
+                    <p>
+                        Invitamos a compartir información responsable
+                        y contribuir a una comunidad mejor informada
+                        y consciente.
+                    </p>
+                    <p class="texto-ampliar">🔍 Toca la imagen para ampliarla.</p>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- MENSAJE FINAL -->
+        <section class="bloque">
+            <h2>Una comunidad mejor informada</h2>
+
+            <p>
+                Cada campaña representa una oportunidad para aprender,
+                resolver dudas y construir una cultura de respeto,
+                prevención y responsabilidad. En EDUSEX creemos que
+                la información confiable puede generar cambios positivos.
+            </p>
+        </section>
+
+        <!-- AVISO DE PRIVACIDAD -->
+        <aside class="aviso">
+            <strong>Importante:</strong>
+            las fotografías de actividades escolares deben contar con
+            autorización. Evita publicar nombres completos, teléfonos,
+            datos personales o rostros de estudiantes sin su consentimiento.
+        </aside>
+
+        <!-- VISOR DE IMÁGENES -->
+        <div
+            class="visor-imagen"
+            id="visorImagen"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Imagen ampliada"
+            aria-hidden="true"
+        >
+            <button
+                class="cerrar-visor"
+                id="cerrarVisor"
+                type="button"
+                aria-label="Cerrar imagen ampliada"
+            >×</button>
+
+            <div class="visor-contenido">
+                <img id="imagenAmpliada" src="" alt="">
+                <p class="visor-titulo" id="tituloAmpliado"></p>
+            </div>
+        </div>
+
+        <!-- MENSAJE DE ERROR -->
+        <div
+            id="mensajeError"
+            class="mensaje-error"
+            role="alert"
+            aria-live="polite"
+        ></div>
+
+        <!-- REGRESAR AL ESPACIO DEL USUARIO -->
+        <a class="btn boton-regreso" href="user-panel.html">
+            Volver a mi espacio
+        </a>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer footer-campanas">
+
+        <img src="logo.jpeg" alt="Logotipo de EDUSEX">
+
+        <p>EDUSEX | Educación, prevención y bienestar juvenil.</p>
+        <p>CECyTEM Plantel Villa Victoria</p>
+
+    </footer>
+
+    <!-- CONEXIÓN CON SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <!-- VALIDACIÓN DE ACCESO -->
+    <script>
+        (async function validarAccesoUsuario() {
+            const mensajeError = document.getElementById("mensajeError");
+
+            function mostrarError(mensaje) {
+                mensajeError.textContent = mensaje;
+                mensajeError.classList.add("visible");
+                document.body.classList.add("sesion-verificada");
+            }
+
+            try {
+                const supabase = window.edusexSupabase;
+
+                if (!supabase) {
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+                const {
+                    data: { session },
+                    error: sessionError
+                } = await supabase.auth.getSession();
+
+                if (sessionError) {
+                    console.error("Error al consultar la sesión:", sessionError);
+
+                    mostrarError(
+                        "No fue posible verificar tu sesión. " +
+                        "Recarga la página para intentarlo nuevamente."
+                    );
+                    return;
+                }
+
+                if (!session) {
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+                const {
+                    data: perfil,
+                    error: perfilError
+                } = await supabase
+                    .from("profiles")
+                    .select("role")
+                    .eq("id", session.user.id)
+                    .single();
+
+                if (perfilError || !perfil) {
+                    console.error("Error al consultar el perfil:", perfilError);
+
+                    mostrarError(
+                        "No fue posible verificar tus permisos. " +
+                        "Tu sesión continúa activa. Inténtalo nuevamente más tarde."
+                    );
+                    return;
+                }
+
+                if (perfil.role === "admin") {
+                    window.location.replace("admin.html");
+                    return;
+                }
+
+                if (perfil.role !== "user") {
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+                document.body.classList.add("sesion-verificada");
+
+            } catch (error) {
+                console.error("Error al validar el acceso:", error);
+
+                mostrarError(
+                    "Ocurrió un problema al verificar el acceso. " +
+                    "Puedes recargar la página para intentarlo nuevamente."
+                );
+            }
+        })();
+    </script>
+
+    <!-- FUNCIONAMIENTO DEL VISOR -->
+    <script>
+        const visor = document.getElementById("visorImagen");
+        const imagenAmpliada = document.getElementById("imagenAmpliada");
+        const tituloAmpliado = document.getElementById("tituloAmpliado");
+        const botonCerrar = document.getElementById("cerrarVisor");
+
+        let elementoAnterior = null;
+
+        function abrirImagen(imagen) {
+            elementoAnterior = imagen;
+
+            imagenAmpliada.src = imagen.src;
+            imagenAmpliada.alt = imagen.alt;
+            tituloAmpliado.textContent = imagen.alt;
+
+            visor.classList.add("activo");
+            visor.setAttribute("aria-hidden", "false");
+
+            document.body.style.overflow = "hidden";
+            botonCerrar.focus();
+        }
+
+        function cerrarImagen() {
+            visor.classList.remove("activo");
+            visor.setAttribute("aria-hidden", "true");
+
+            imagenAmpliada.src = "";
+            document.body.style.overflow = "";
+
+            if (elementoAnterior) {
+                elementoAnterior.focus();
+            }
+        }
+
+        document.querySelectorAll(".imagen-tarjeta").forEach(function(imagen) {
+            imagen.addEventListener("click", function() {
+                abrirImagen(imagen);
+            });
+
+            imagen.addEventListener("keydown", function(evento) {
+                if (evento.key === "Enter" || evento.key === " ") {
+                    evento.preventDefault();
+                    abrirImagen(imagen);
+                }
+            });
+        });
+
+        botonCerrar.addEventListener("click", cerrarImagen);
+
+        visor.addEventListener("click", function(evento) {
+            if (evento.target === visor) {
+                cerrarImagen();
+            }
+        });
+
+        document.addEventListener("keydown", function(evento) {
+            if (
+                evento.key === "Escape" &&
+                visor.classList.contains("activo")
+            ) {
+                cerrarImagen();
+            }
+        });
+    </script>
+
+</body>
+</html>

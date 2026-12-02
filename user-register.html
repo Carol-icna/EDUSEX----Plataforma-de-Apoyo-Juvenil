@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crear cuenta | EduSex</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        :root {
+            --berenjena: #3F194D;
+            --purpura: #68097E;
+            --magenta: #C91C7A;
+            --coral: #E8675C;
+            --ambar: #FFCA06;
+            --fondo: #FFF7FC;
+            --texto: #34213B;
+            --secundario: #6B5870;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--berenjena), var(--purpura), var(--magenta));
+            font-family: Arial, sans-serif;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 35px 32px;
+            border-radius: 22px;
+            background: var(--fondo);
+            border-top: 6px solid var(--ambar);
+            box-shadow: 0 15px 40px #0003;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--berenjena);
+            color: var(--ambar);
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--berenjena);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--secundario);
+            margin-bottom: 25px;
+        }
+
+        .field { margin-bottom: 17px; }
+
+        label {
+            display: block;
+            color: var(--berenjena);
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 2px solid #EAD9ED;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus { border-color: var(--magenta); }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 30px;
+            background: var(--purpura);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover { background: var(--magenta); }
+        button:disabled { opacity: .6; cursor: wait; }
+
+        #registerMessage {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+            line-height: 2;
+        }
+
+        .links a {
+            color: var(--purpura);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .links a:hover { color: var(--magenta); }
+    </style>
+</head>
+
+<body>
+
+    <main class="register-card">
+
+        <div class="logo">E</div>
+
+        <h1>Únete a EduSex</h1>
+
+        <p class="subtitle">
+            Crea tu cuenta y accede a tu espacio educativo.
+        </p>
+
+        <form id="registerForm">
+
+            <div class="field">
+                <label for="fullName">Nombre completo</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Escribe tu nombre"
+                    minlength="3"
+                    maxlength="100"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="registerEmail">Correo electrónico</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="ejemplo@correo.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="registerPassword">Contraseña</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Mínimo 8 caracteres"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="confirmPassword">Confirmar contraseña</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Repite tu contraseña"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <button type="submit">Crear cuenta</button>
+
+            <p id="registerMessage" role="alert"></p>
+
+        </form>
+
+        <div class="links">
+            <p>¿Ya tienes una cuenta?</p>
+            <a href="user-login.html">Iniciar sesión</a>
+            <br>
+            <a href="index.html">← Volver a EduSex</a>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth-ui.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3F194D">
+    <meta name="description" content="Consulta documentos oficiales disponibles en EDUSEX.">
+
+    <title>Documentos oficiales | EDUSEX</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        :root {
+            --berenjena: #3F194D;
+            --morado: #68097E;
+            --magenta: #C91C7A;
+            --coral: #E8675C;
+            --ambar: #FFCA06;
+            --fondo: #FFF7FC;
+            --blanco: #FFFFFF;
+            --texto: #34213B;
+            --secundario: #6B5870;
+            --borde: #EAD9ED;
+            --sombra: 0 8px 25px rgba(63, 25, 77, .07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* ENCABEZADO */
+
+        .header {
+            background: var(--berenjena);
+            color: white;
+            padding: 14px 6%;
+            box-shadow: 0 4px 15px rgba(63, 25, 77, .12);
+        }
+
+        .header-content {
+            width: min(1100px, 100%);
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            background: white;
+            border-radius: 12px;
+            padding: 3px;
+        }
+
+        .marca h2 {
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .marca span {
+            display: block;
+            color: #F3DFF4;
+            font-size: 11px;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+
+        main {
+            flex: 1;
+            width: min(1050px, 92%);
+            margin: 0 auto;
+            padding: 40px 0 45px;
+        }
+
+        .encabezado-seccion {
+            margin-bottom: 28px;
+            padding: 35px;
+            border-radius: 20px;
+            background: linear-gradient(
+                120deg,
+                var(--berenjena),
+                var(--morado),
+                var(--magenta)
+            );
+            color: white;
+            box-shadow: 0 10px 25px rgba(104, 9, 126, .14);
+        }
+
+        .etiqueta {
+            display: inline-block;
+            margin-bottom: 13px;
+            padding: 5px 12px;
+            border: 1px solid #FFFFFF70;
+            border-radius: 20px;
+            color: #FFEAF8;
+            font-size: 11px;
+            letter-spacing: .5px;
+        }
+
+        .encabezado-seccion h1 {
+            margin-bottom: 10px;
+            font-size: clamp(26px, 4vw, 34px);
+            line-height: 1.3;
+        }
+
+        .encabezado-seccion p {
+            max-width: 700px;
+            color: #F8EAF8;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* INFORMACIÓN */
+
+        .informacion {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px 22px;
+            border: 1px solid var(--borde);
+            border-left: 5px solid var(--magenta);
+            border-radius: 13px;
+            background: white;
+            box-shadow: var(--sombra);
+        }
+
+        .informacion-icono {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .informacion strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--berenjena);
+            font-size: 14px;
+        }
+
+        .informacion p {
+            color: var(--secundario);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* TÍTULO */
+
+        .titulo-documentos {
+            margin-bottom: 18px;
+        }
+
+        .titulo-documentos h2 {
+            color: var(--berenjena);
+            font-size: 23px;
+        }
+
+        .titulo-documentos p {
+            color: var(--secundario);
+            font-size: 13px;
+        }
+
+        /* DOCUMENTOS */
+
+        .documentos {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 280px), 1fr)
+            );
+            gap: 20px;
+        }
+
+        .documento {
+            display: flex;
+            flex-direction: column;
+            padding: 23px;
+            border: 1px solid var(--borde);
+            border-radius: 17px;
+            background: white;
+            box-shadow: 0 5px 18px rgba(63, 25, 77, .06);
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .documento:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--sombra);
+        }
+
+        .documento-icono {
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            background: #F5E8F7;
+            font-size: 26px;
+        }
+
+        .documento h3 {
+            margin-bottom: 10px;
+            color: var(--berenjena);
+            font-size: 18px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .descripcion {
+            margin-bottom: 15px;
+            color: var(--secundario);
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .institucion {
+            margin-top: auto;
+            margin-bottom: 17px;
+            color: var(--magenta);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .btn-documento {
+            display: block;
+            padding: 11px 15px;
+            border-radius: 25px;
+            background: var(--purpura);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .25s;
+        }
+
+        .btn-documento:hover {
+            background: var(--magenta);
+            transform: translateY(-2px);
+        }
+
+        /* ESTADOS */
+
+        .estado {
+            grid-column: 1 / -1;
+            padding: 35px 20px;
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            background: white;
+            color: var(--secundario);
+            text-align: center;
+            box-shadow: var(--sombra);
+        }
+
+        .estado-icono {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 34px;
+        }
+
+        /* REGRESO */
+
+        .regreso {
+            margin-top: 38px;
+            text-align: center;
+        }
+
+        .btn-regreso {
+            display: inline-block;
+            padding: 12px 23px;
+            border-radius: 25px;
+            background: var(--berenjena);
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .25s;
+        }
+
+        .btn-regreso:hover {
+            background: var(--magenta);
+            transform: translateY(-2px);
+        }
+
+        /* PIE DE PÁGINA */
+
+        .footer {
+            width: 100%;
+            margin-top: auto;
+            padding: 25px 15px;
+            background: var(--berenjena);
+            color: #F8EAF8;
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: block;
+            width: 42px;
+            height: 42px;
+            margin: 0 auto 10px;
+            object-fit: contain;
+            background: white;
+            border-radius: 11px;
+            padding: 3px;
+        }
+
+        .footer strong {
+            display: block;
+            margin-bottom: 3px;
+            font-size: 14px;
+        }
+
+        .footer p {
+            margin: 2px 0;
+            font-size: 12px;
+        }
+
+        /* ERROR DE ACCESO */
+
+        .mensaje-error {
+            width: min(600px, 90%);
+            margin: auto;
+            padding: 30px;
+            border: 1px solid var(--borde);
+            border-radius: 18px;
+            background: white;
+            text-align: center;
+            box-shadow: var(--sombra);
+        }
+
+        .mensaje-error h2 {
+            margin-bottom: 10px;
+            color: var(--berenjena);
+        }
+
+        .mensaje-error p {
+            margin-bottom: 20px;
+            color: var(--secundario);
+            font-size: 14px;
+        }
+
+        .mensaje-error a {
+            color: var(--magenta);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 12px 5%;
+            }
+
+            .logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .marca h2 {
+                font-size: 18px;
+            }
+
+            main {
+                padding: 25px 0 35px;
+            }
+
+            .encabezado-seccion {
+                padding: 27px 22px;
+                border-radius: 17px;
+            }
+
+            .encabezado-seccion p {
+                font-size: 13px;
+            }
+
+            .informacion {
+                padding: 17px;
+            }
+
+            .documento {
+                padding: 20px;
+            }
+
+            .titulo-documentos h2 {
+                font-size: 21px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header class="header">
+        <div class="header-content">
+
+            <a href="user-panel.html" class="marca">
+                <img src="logo.jpeg" alt="Logo de EDUSEX" class="logo">
+                <div>
+                    <h2>EDUSEX</h2>
+                    <span>Documentos oficiales</span>
+                </div>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+
+    <main>
+
+        <section class="encabezado-seccion">
+            <span class="etiqueta">BIBLIOTECA DIGITAL</span>
+            <h1>Documentos oficiales 🏛️</h1>
+            <p>
+                Consulta los documentos y materiales institucionales
+                disponibles para ampliar tu información y apoyar tu aprendizaje.
+            </p>
+        </section>
+
+        <aside class="informacion">
+            <span class="informacion-icono">📌</span>
+            <div>
+                <strong>Información importante</strong>
+                <p>
+                    Los documentos se comparten mediante los enlaces registrados
+                    en EDUSEX. Consulta siempre la fuente institucional para
+                    verificar que la información se encuentre vigente.
+                </p>
+            </div>
+        </aside>
+
+        <section>
+            <div class="titulo-documentos">
+                <h2>Documentos disponibles</h2>
+                <p>Selecciona un documento para consultarlo.</p>
+            </div>
+
+            <div id="documentsContainer" class="documentos" aria-live="polite">
+                <div class="estado">
+                    <span class="estado-icono">📚</span>
+                    Cargando documentos oficiales...
+                </div>
+            </div>
+        </section>
+
+        <div class="regreso">
+            <a href="user-panel.html" class="btn-regreso">
+                ← Volver a mi espacio
+            </a>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="footer">
+        <img src="logo.jpeg" alt="Logo de EDUSEX" class="footer-logo">
+        <strong>EDUSEX</strong>
+        <p>CECyTEM Plantel Villa Victoria</p>
+        <p>© 2026 EDUSEX. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- CONEXIÓN CON SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <!-- VALIDACIÓN Y CARGA DE DOCUMENTOS -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            const supabaseClient = window.edusexSupabase;
+            const container = document.getElementById("documentsContainer");
+
+            function mostrarError(titulo, mensaje, enlace, textoEnlace) {
+                document.body.innerHTML = "";
+
+                const main = document.createElement("main");
+                main.className = "mensaje-error";
+
+                const h2 = document.createElement("h2");
+                h2.textContent = titulo;
+
+                const p = document.createElement("p");
+                p.textContent = mensaje;
+
+                const a = document.createElement("a");
+                a.href = enlace;
+                a.textContent = textoEnlace;
+
+                main.append(h2, p, a);
+                document.body.appendChild(main);
+            }
+
+            function mostrarEstado(icono, mensaje) {
+                const estado = document.createElement("div");
+                estado.className = "estado";
+
+                const icon = document.createElement("span");
+                icon.className = "estado-icono";
+                icon.textContent = icono;
+
+                const texto = document.createElement("p");
+                texto.textContent = mensaje;
+
+                estado.append(icon, texto);
+                container.replaceChildren(estado);
+            }
+
+            if (!supabaseClient) {
+                mostrarError(
+                    "No se pudo conectar con EDUSEX",
+                    "Verifica la conexión e intenta nuevamente.",
+                    "user-panel.html",
+                    "Volver a mi espacio"
+                );
+                return;
+            }
+
+            try {
+
+                // 1. COMPROBAR SESIÓN
+
+                const {
+                    data: sessionData,
+                    error: sessionError
+                } = await supabaseClient.auth.getSession();
+
+                if (sessionError || !sessionData.session) {
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+                const usuario = sessionData.session.user;
+
+                // 2. COMPROBAR PERFIL Y PERMISOS
+
+                const {
+                    data: perfil,
+                    error: perfilError
+                } = await supabaseClient
+                    .from("profiles")
+                    .select("role")
+                    .eq("id", usuario.id)
+                    .single();
+
+                if (perfilError || !perfil) {
+
+                    console.error(
+                        "Error al consultar el perfil:",
+                        perfilError
+                    );
+
+                    mostrarError(
+                        "No se pudo verificar tu acceso",
+                        "Tu sesión sigue activa, pero no fue posible consultar tu perfil. Intenta nuevamente.",
+                        "user-panel.html",
+                        "Volver a mi espacio"
+                    );
+
+                    return;
+                }
+
+                if (perfil.role === "admin") {
+                    window.location.replace("admin.html");
+                    return;
+                }
+
+                if (perfil.role !== "user") {
+                    window.location.replace("user-login.html");
+                    return;
+                }
+
+                // 3. CARGAR DOCUMENTOS OFICIALES
+
+                async function cargarDocumentos() {
+
+                    const {
+                        data,
+                        error
+                    } = await supabaseClient
+                        .from("official_documents")
+                        .select("id, title, description, institution, file_url, created_at")
+                        .order("created_at", { ascending: false });
+
+                    container.replaceChildren();
+
+                    if (error) {
+
+                        console.error(
+                            "Error consultando documentos:",
+                            error
+                        );
+
+                        mostrarEstado(
+                            "⚠️",
+                            "No fue posible cargar los documentos. Intenta nuevamente más tarde."
+                        );
+
+                        return;
+                    }
+
+                    if (!data || data.length === 0) {
+                        mostrarEstado(
+                            "📭",
+                            "Todavía no hay documentos oficiales disponibles."
+                        );
+                        return;
+                    }
+
+                    data.forEach(documento => {
+
+                        const card = document.createElement("article");
+                        card.className = "documento";
+
+                        const icon = document.createElement("div");
+                        icon.className = "documento-icono";
+                        icon.textContent = "📄";
+
+                        const title = document.createElement("h3");
+                        title.textContent =
+                            documento.title || "Documento sin título";
+
+                        const description = document.createElement("p");
+                        description.className = "descripcion";
+                        description.textContent =
+                            documento.description ||
+                            "Sin descripción disponible.";
+
+                        const institution = document.createElement("p");
+                        institution.className = "institucion";
+                        institution.textContent =
+                            documento.institution ||
+                            "Institución no especificada";
+
+                        card.append(
+                            icon,
+                            title,
+                            description,
+                            institution
+                        );
+
+                        const url = documento.file_url;
+
+                        if (
+                            typeof url === "string" &&
+                            /^https?:\/\//i.test(url)
+                        ) {
+
+                            const link = document.createElement("a");
+                            link.className = "btn-documento";
+                            link.textContent = "Consultar documento ↗";
+                            link.href = url;
+                            link.target = "_blank";
+                            link.rel = "noopener noreferrer";
+
+                            card.appendChild(link);
+
+                        } else {
+
+                            const sinEnlace = document.createElement("p");
+                            sinEnlace.className = "descripcion";
+                            sinEnlace.textContent =
+                                "Este documento todavía no tiene un enlace válido.";
+
+                            card.appendChild(sinEnlace);
+                        }
+
+                        container.appendChild(card);
+
+                    });
+                }
+
+                await cargarDocumentos();
+
+            } catch (error) {
+
+                console.error(
+                    "Error al verificar el acceso:",
+                    error
+                );
+
+                mostrarError(
+                    "Error de conexión",
+                    "No fue posible verificar tu acceso. Intenta nuevamente.",
+                    "user-panel.html",
+                    "Volver a mi espacio"
+                );
+            }
+
+        });
+    </script>
+
+</body>
+</html>
